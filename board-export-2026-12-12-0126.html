@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Leads Board — Zaib</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4fbf5;
+    --bg2:#ffffff;
+    --card:#ffffff;
+    --ink:#0b1f14;
+    --muted:#5b6b60;
+    --line:#dcefe0;
+    --line2:#c8e6cf;
+    --green:#00a651;
+    --green2:#128c7e;
+    --green-dark:#075e54;
+    --wa:#25d366;
+    --wa-dark:#1da851;
+    --chip:#e8f7ec;
+    --chip-ink:#0a5c36;
+    --create-bg:#fff7e6;
+    --create-ink:#7a4a00;
+    --create-line:#f3d9a0;
+    --improve-bg:#e8f7ec;
+    --improve-ink:#0a5c36;
+    --unknown-bg:#eef1f3;
+    --unknown-ink:#3d4a52;
+    --shadow:0 8px 24px rgba(7,94,84,.08), 0 2px 6px rgba(7,94,84,.06);
+    --shadow-lg:0 14px 34px rgba(7,94,84,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1710;
+      --bg2:#0f2418;
+      --card:#12291c;
+      --ink:#eafff0;
+      --muted:#9db8a6;
+      --line:#1e3d2a;
+      --line2:#2a5238;
+      --chip:#163826;
+      --chip-ink:#7be2a0;
+      --create-bg:#2e2410;
+      --create-ink:#ffd88a;
+      --create-line:#5a4518;
+      --improve-bg:#163826;
+      --improve-ink:#7be2a0;
+      --unknown-bg:#1c2b22;
+      --unknown-ink:#b8c9be;
+      --shadow:0 8px 24px rgba(0,0,0,.35);
+      --shadow-lg:0 14px 34px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background:
+      radial-gradient(900px 420px at 110% -80px, rgba(37,211,102,.18), transparent 60%),
+      radial-gradient(700px 380px at -10% 0%, rgba(18,140,126,.14), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  a{color:inherit}
+  button, input, select{font:inherit}
+  button, [role="button"], select, input:not([type="checkbox"]){min-height:44px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px 40px}
+
+  /* Header */
+  .hero{
+    background:linear-gradient(135deg, #075e54 0%, #128c7e 52%, #00a651 100%);
+    color:#fff;
+    border-bottom-left-radius:28px;
+    border-bottom-right-radius:28px;
+    padding:22px 0 20px;
+    box-shadow:0 12px 30px rgba(7,94,84,.28);
+  }
+  .hero-inner{max-width:1120px;margin:0 auto;padding:0 16px}
+  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;gap:14px;align-items:center;min-width:0}
+  .wa-badge{
+    width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:#25d366;
+    display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .wa-badge svg{width:30px;height:30px;fill:#fff}
+  .hero h1{margin:0;font-size:clamp(24px,4.5vw,36px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+  .hero h1 span{opacity:.92;font-weight:700}
+  .hero p{margin:6px 0 0;color:rgba(255,255,255,.88);font-size:14.5px;line-height:1.45;max-width:640px}
+  .hero p strong{color:#fff}
+  .date-pill{
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;
+    backdrop-filter:blur(6px);
+  }
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+    border-radius:16px;padding:12px 14px;backdrop-filter:blur(6px);
+  }
+  .stat b{display:block;font-size:26px;line-height:1;font-weight:800;letter-spacing:-.02em}
+  .stat span{display:block;margin-top:5px;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;opacity:.9}
+  .stat small{display:block;margin-top:2px;font-size:12px;opacity:.82;font-weight:500;text-transform:none;letter-spacing:0}
+  .progress{margin-top:14px;background:rgba(255,255,255,.22);height:10px;border-radius:999px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0%;background:#fff;border-radius:999px;transition:width .45s ease}
+  .progress-label{display:flex;justify-content:space-between;gap:12px;margin-top:7px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.92)}
+
+  /* Toolbar */
+  .toolbar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:12px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px;
+  }
+  .toolbar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .search{
+    flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--card);
+    border:1.5px solid var(--line2);border-radius:999px;padding:0 14px;min-height:46px;
+  }
+  .search svg{width:18px;height:18px;flex:0 0 18px;opacity:.55}
+  .search input{border:0;outline:0;background:transparent;width:100%;color:var(--ink);font-size:15px}
+  .search input::placeholder{color:var(--muted)}
+  .select{
+    border:1.5px solid var(--line2);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:0 14px;font-weight:700;font-size:14px;min-height:46px;
+  }
+  .btn-ghost{
+    border:1.5px solid var(--line2);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:0 16px;font-weight:700;font-size:14px;cursor:pointer;min-height:46px;
+  }
+  .btn-ghost:active{transform:scale(.98)}
+  /* Views — home (country buttons) / country (WhatsApp buttons) */
+  .view[hidden]{display:none !important}
+  .view{animation:viewIn .25s ease both}
+  @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* Board actions (taken bar + reset) */
+  .board-actions{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-top:14px}
+  .board-actions .taken-bar{margin-top:0;flex:1 1 240px}
+  .board-actions #resetBtn{margin-left:auto}
+
+  /* Country buttons — home screen, koi number yahan nahi dikhta */
+  .country-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .country-row{
+    width:100%;display:flex;align-items:center;gap:13px;text-align:left;cursor:pointer;
+    background:var(--card);border:1.5px solid var(--line2);border-radius:18px;
+    padding:14px 16px;min-height:72px;color:var(--ink);box-shadow:var(--shadow);
+    -webkit-tap-highlight-color:transparent;text-decoration:none;
+  }
+  .country-row:active{transform:scale(.99)}
+  .cr-flag{
+    width:50px;height:50px;flex:0 0 50px;border-radius:14px;background:var(--chip);
+    display:grid;place-items:center;font-size:26px;line-height:1;
+  }
+  .cr-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .cr-name{font-size:17.5px;font-weight:800;letter-spacing:-.01em}
+  .cr-sub{font-size:13px;color:var(--muted);font-weight:600;line-height:1.35}
+  .cr-count{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:19px;color:var(--green-dark);white-space:nowrap}
+  @media (prefers-color-scheme: dark){.cr-count{color:#7be2a0}}
+  .cr-count small{font-size:13px;color:var(--muted);font-weight:600}
+  .cr-arrow{font-size:26px;line-height:1;color:var(--muted);flex:0 0 auto}
+  .country-row.done .cr-count{color:var(--muted)}
+  .country-row.done .cr-flag{filter:grayscale(.4);opacity:.75}
+
+  /* Country view top */
+  .cv-top{display:flex;align-items:center;gap:10px;margin-top:16px}
+  .back-btn{
+    border:1.5px solid var(--line2);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:0 16px;font-weight:800;font-size:14.5px;cursor:pointer;min-height:46px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .back-btn:active{transform:scale(.98)}
+
+  /* Section */
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+  .section-head h2{margin:0;font-size:20px;letter-spacing:-.02em}
+  .section-head h2 .count{color:var(--green2);font-family:"JetBrains Mono",monospace;font-size:15px}
+  .section-head p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600}
+  .hint{
+    display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:12px 14px;margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--muted);
+  }
+  .hint strong{color:var(--ink)}
+  .hint svg{width:20px;height:20px;flex:0 0 20px;margin-top:1px}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .card.hiding{opacity:0;transform:scale(.96) translateY(6px);pointer-events:none}
+  .card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .idchip{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:12.5px;
+    background:var(--ink);color:var(--bg2);padding:4px 8px;border-radius:999px;
+  }
+  @media (prefers-color-scheme: dark){.idchip{background:#eafff0;color:#0a1710}}
+  .badge{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid transparent}
+  .badge.create{background:var(--create-bg);color:var(--create-ink);border-color:var(--create-line)}
+  .badge.improve{background:var(--improve-bg);color:var(--improve-ink);border-color:var(--line2)}
+  .badge.unknown{background:var(--unknown-bg);color:var(--unknown-ink);border-color:var(--line)}
+  .country-tag{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--green-dark)}
+  @media (prefers-color-scheme: dark){.country-tag{color:#7be2a0}}
+  .card h3{margin:0;font-size:17.5px;line-height:1.25;letter-spacing:-.01em}
+  .place{display:flex;gap:7px;align-items:flex-start;color:var(--muted);font-size:13.5px;line-height:1.45;font-weight:600}
+  .place svg{width:15px;height:15px;flex:0 0 15px;margin-top:2px;opacity:.7}
+  .type{margin:0;color:var(--muted);font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
+  .phone{
+    font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:600;
+    background:var(--bg);border:1px solid var(--line);padding:6px 10px;border-radius:999px;
+  }
+  .round{font-size:12px;font-weight:700;color:var(--muted)}
+  .wa-btn{
+    margin-top:auto;width:100%;border:0;cursor:pointer;text-decoration:none;
+    background:linear-gradient(180deg, #2be07a, var(--wa) 55%, var(--wa-dark));
+    color:#fff;font-weight:800;font-size:15.5px;border-radius:14px;
+    padding:13px 16px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;
+    box-shadow:0 8px 18px rgba(37,211,102,.32), inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .wa-btn svg{width:22px;height:22px;fill:#fff;flex:0 0 22px}
+  .wa-btn:active{transform:scale(.985)}
+  .wa-note{margin:0;text-align:center;font-size:12px;color:var(--muted);font-weight:600}
+
+  .empty{
+    display:none;text-align:center;background:var(--card);border:1.5px dashed var(--line2);
+    border-radius:18px;padding:28px 18px;margin-top:14px;
+  }
+  .empty.show{display:block}
+  .empty h3{margin:0 0 6px;font-size:18px}
+  .empty p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+  .empty button{margin-top:14px}
+
+  .taken-bar{
+    display:none;margin-top:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:12px 14px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .taken-bar.show{display:flex}
+  .taken-bar p{margin:0;font-size:13.5px;font-weight:700}
+  .taken-bar p span{color:var(--muted);font-weight:600}
+
+  footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px;line-height:1.6}
+  footer strong{color:var(--ink)}
+  /* Channel badges + lead buttons per channel */
+  .ch-badge{
+    width:50px;height:50px;flex:0 0 50px;border-radius:14px;
+    display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .ch-badge svg{width:26px;height:26px}
+  .ch-badge .at{font-size:25px;font-weight:800;line-height:1}
+  .lead-btn{
+    margin-top:auto;width:100%;border:0;cursor:pointer;text-decoration:none;
+    color:#fff;font-weight:800;font-size:15.5px;border-radius:14px;
+    padding:13px 16px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;
+    box-shadow:0 8px 18px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .lead-btn svg{width:22px;height:22px;fill:#fff;flex:0 0 22px}
+  .lead-btn:active{transform:scale(.985)}
+  .b-whatsapp{background:linear-gradient(180deg, #2be07a, var(--wa) 55%, var(--wa-dark));box-shadow:0 8px 18px rgba(37,211,102,.32), inset 0 1px 0 rgba(255,255,255,.45)}
+  .b-instagram{background:linear-gradient(45deg, #b02a8f, #dc2743 55%, #e6683c)}
+  .b-threads{background:#111111}
+  .b-facebook{background:#1877f2}
+  .b-twitter{background:#000000}
+  @media (prefers-color-scheme: dark){.b-threads,.b-twitter{border:1px solid #3a4a40}}
+  .chan-badge{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:999px;color:#fff}
+  .chan-whatsapp{background:#128c7e}.chan-instagram{background:#c13584}.chan-threads{background:#111111}.chan-facebook{background:#1877f2}.chan-twitter{background:#000000}
+  .handle-line{margin:0;color:var(--muted);font-size:13.5px;font-weight:700;font-family:"JetBrains Mono",monospace}
+  .chip{
+    font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);
+    padding:6px 10px;border-radius:999px;color:var(--ink);
+  }
+  .chip b{color:var(--green-dark)}
+  @media (prefers-color-scheme: dark){.chip b{color:#7be2a0}}
+  /* Pitch — har card par visible, copy karne ke liye */
+  .pitch{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .pitch-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pitch-label{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .copy-btn{
+    border:1.5px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;
+    padding:0 12px;font-weight:700;font-size:12.5px;cursor:pointer;min-height:34px;
+  }
+  .copy-btn:active{transform:scale(.97)}
+  .pitch p{margin:6px 0 0;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+  .sub-links{display:flex;gap:16px;flex-wrap:wrap}
+  .sub-links a{font-size:13.5px;font-weight:800;color:var(--green2);text-decoration:none}
+  .sub-links a:active{opacity:.7}
+  /* Toast — pitch copied note */
+  .toast{
+    position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
+    transform:translateX(-50%) translateY(16px);z-index:60;max-width:92vw;text-align:center;
+    background:#0b1f14;color:#eafff0;padding:12px 20px;border-radius:999px;
+    font-size:14.5px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.3);
+    opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+    .view{animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="wa-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+        </div>
+        <div>
+          <h1>Leads <span>Board</span></h1>
+          <p><strong>WhatsApp • Instagram • Threads • Facebook • Twitter</strong> — Zaib ke liye saare leads, ek jagah. <strong>Leads home screen par khuleaam nahi dikhte:</strong> pehle <strong>channel</strong> chuno (naya tab), phir <strong>country</strong> (naya tab), phir lead ka button — tap karte hi chat khul jayega aur lead hide ho jayegi. WhatsApp par message pehle se type milega; baaki channels par <strong>pitch auto-copy</strong> ho jata hai — chat mein paste kar dena.</p>
+        </div>
+      </div>
+      <div class="date-pill">📅 12 Dec 2026 • Today</div>
+    </div>
+
+    <div class="stats" aria-label="Leads summary">
+      <div class="stat"><b id="statTotal">139</b><span>Total leads</span><small>5 channels — 12 Dec</small></div>
+      <div class="stat"><b id="statLeft">139</b><span>Baaki hain</span><small>Abhi message karne hain</small></div>
+      <div class="stat"><b id="statDone">0</b><span>Done / Taken</span><small>Reload ke baad bhi hide rahenge</small></div>
+      <div class="stat"><b id="statChannels">5</b><span>Channels</span><small>WhatsApp • IG • Threads • FB • X</small></div>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <div class="progress-label"><span id="progressText">0 of 139 done</span><span>Tap = chat + hide</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="board-actions">
+    <div class="taken-bar" id="takenBar">
+      <p><span id="takenText">0 leads taken</span></p>
+      <button type="button" class="btn-ghost" id="undoBtn" style="min-height:40px">Undo last hide</button>
+    </div>
+    <button type="button" class="btn-ghost" id="resetBtn">↺ Show all again</button>
+  </div>
+
+  <!-- HOME VIEW: sirf 5 channel buttons — leads yahan khuleaam nahi dikhte -->
+  <section id="viewHome" class="view" aria-label="Channels">
+    <div class="section-head">
+      <h2>Channel chuno</h2>
+      <p>Har channel ka button new tab mein khulta hai</p>
+    </div>
+
+    <div class="hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#128c7e" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
+      <div><strong>Kaise kaam karta hai:</strong> Home screen par sirf <strong>5 channel buttons</strong> hain — har button par us channel ki baaki leads ki tadaad likhi hai, <strong>koi lead yahan khuleaam nahi dikhti</strong>. Channel button tap karo → <strong>asal naya tab</strong> khulta hai jisme us channel ke <strong>country buttons</strong> hote hain. Country button tap karo → ek aur <strong>naya tab</strong> khulta hai jisme sirf us channel + country ke <strong>lead buttons</strong> hote hain. Lead ke main button ko tap karte hi chat/inbox khul jayega aur wo lead hide ho jayegi — <strong>page reload karne par bhi wapas nahi aayegi</strong>. <strong>WhatsApp</strong> par message pehle se type milega. <strong>Instagram / Threads / Facebook / Twitter</strong> ke links se message prefill nahi hota (platform ki limit hai), is liye button dabate hi <strong>pitch copy</strong> ho jata hai — chat mein bas <strong>paste</strong> kar dena. Galti se hide ho jaye to upar <strong>Undo</strong> ya <strong>“Show all again”</strong> se wapas aa jayegi. CREATE = website nahi hai (nayi site pitch), IMPROVE = site hai lekin behtar ho sakti hai.</div>
+    </div>
+
+    <div class="country-list" id="channelList"></div>
+  </section>
+
+  <!-- CHANNEL VIEW: is channel ke country buttons -->
+  <section id="viewChannel" class="view" aria-label="Channel countries" hidden>
+    <div class="cv-top">
+      <button type="button" class="back-btn" id="backBtnCh">← Saare Channels</button>
+    </div>
+    <div class="section-head">
+      <h2 id="channelTitle">Channel</h2>
+      <p id="channelSub"></p>
+    </div>
+    <div class="country-list" id="countryList"></div>
+    <div class="empty" id="channelEmpty">
+      <h3>0 leads yet — nayi leads aate hi yahan dikhengi</h3>
+      <p>Is channel par abhi koi lead nahi hai. Nayi leads aate hi yahan country buttons ke saath dikhengi.</p>
+    </div>
+  </section>
+
+  <!-- LEADS VIEW: sirf is channel + country ke lead buttons -->
+  <section id="viewCountry" class="view" aria-label="Channel country leads" hidden>
+    <div class="cv-top">
+      <button type="button" class="back-btn" id="backBtn">← Countries</button>
+    </div>
+
+    <div class="toolbar" role="region" aria-label="Filters">
+      <div class="toolbar-row">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr-only">Search leads</span>
+          <input id="searchInput" type="search" placeholder="Search: business name, city, type…" autocomplete="off" />
+        </label>
+        <select id="statusFilter" class="select" aria-label="Filter by website status">
+          <option value="ALL">All status</option>
+          <option value="CREATE">CREATE — no website</option>
+          <option value="IMPROVE">IMPROVE — site hai</option>
+          <option value="UNKNOWN">UNKNOWN</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2 id="sectionTitle">All Countries <span class="count" id="sectionCount"></span></h2>
+      <p id="sectionSub"></p>
+    </div>
+
+    <main>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="emptyState">
+        <h3 id="emptyTitle">Is country mein koi lead baaki nahi 🎉</h3>
+        <p id="emptyText">Ya to saari leads le li gayi hain, ya search/filter se koi match nahi mila. Wapas ja kar doosri country kholo ya “Show all again” dabao.</p>
+        <button type="button" class="btn-ghost" onclick="document.getElementById('resetBtn').click()">Show all again</button>
+      </div>
+    </main>
+  </section>
+
+  <footer>
+    <p><strong>Updated:</strong> 12 Dec 2026 • <strong>139 leads, 5 channels</strong> — WhatsApp 110 (#973–#982, #985–#1053, #1064–#1065, #1083–#1111), Threads 18 (#983–#984, #1054–#1061, #1066–#1067, #1069–#1072, #1074–#1075), Facebook 10 (#1062–#1063, #1068, #1076–#1082), Instagram 1 (#1073), Twitter 0. Har pitch mein business ki apni khaas baat + category-matched demo shamil hai. WhatsApp numbers public listings/sites se liye gaye hain; #1018–#1021 ke numbers published mobiles hain — pehle WhatsApp try karke verify kar lena.</p>
+    <p style="margin-top:6px">Demos: Dealer / Store / Property → Musa WebDev &nbsp;•&nbsp; Restaurant → Pizza Hub (food-ordering demo). Prices pitch mein pehle se hain (~$35 / Rs 10,000 se shuru, restaurant Rs 15,000).</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var LEADS = [{"id": 973, "name": "Dmac Motors Ltd", "place": "5 Killybrack Road, Omagh BT79 7DG, Northern Ireland, UK", "country": "UK", "status": "IMPROVE", "type": "Used-car dealer — high-spec cars, 4x4 & commercial specialists; finance available", "phone": "+44 7375 414270", "wa": "https://wa.me/447375414270?text=Hello%21%20I%20found%20Dmac%20Motors%20in%20Omagh%20-%20great%20stock%20of%20high-spec%20cars%2C%20and%20buyers%20message%20you%20on%20WhatsApp%20for%20the%20quickest%20response.%20Your%20website%20could%20show%20your%20stock%20much%20better%2C%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car%2C%20so%20buyers%20pick%20a%20car%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%20of%20my%20work%3A%20https%3A//musa-webdev-website.vercel.app/%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 01:26"}, {"id": 974, "name": "Direct Car Sales Limited", "place": "Stumble Place, Church Hill, Kingsnorth, Ashford TN23 3EU, UK", "country": "UK", "status": "IMPROVE", "type": "Used-car dealer — 95+ vehicles in stock", "phone": "+44 7733 696969", "wa": "https://wa.me/447733696969?text=Hello%21%20I%20found%20Direct%20Car%20Sales%20in%20Ashford%20-%2095%2B%20vehicles%20in%20stock%2C%20and%20buyers%20call%20or%20WhatsApp%20you.%20Your%20website%20could%20show%20your%20stock%20much%20better%2C%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car%2C%20so%20buyers%20pick%20a%20car%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A//musa-webdev-website.vercel.app/%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 01:26"}, {"id": 975, "name": "PMK Motors", "place": "UK (TikTok @pmkmotorsltd)", "country": "UK", "status": "IMPROVE", "type": "Used-car dealer — TikTok stock videos, free UK delivery, trade-ins welcome", "phone": "+44 7895 012918", "wa": "https://wa.me/447895012918?text=Hi%20Paul%21%20I%20saw%20PMK%20Motors%27%20stock%20on%20TikTok%20-%20great%20cars%20with%20free%20delivery%2C%20and%20buyers%20WhatsApp%20you.%20Your%20website%20could%20show%20your%20full%20stock%20much%20better%2C%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car%2C%20so%20buyers%20pick%20a%20car%20before%20they%20message.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A//musa-webdev-website.vercel.app/%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 01:26"}, {"id": 976, "name": "Well Priced Cars", "place": "Blake's Cross, Lusk, Dublin, Ireland", "country": "Ireland", "status": "IMPROVE", "type": "Used-car dealer — 'WELCOME TO WELL PRICED CARS, WE ARE A USED AUTOMOTIVE DEALERSHIP', servicing + mechanical c", "phone": "+353 85 249 0309", "wa": "https://wa.me/353852490309?text=Hello%21%20I%20found%20Well%20Priced%20Cars%20in%20Dublin%20-%20your%20DoneDeal%20listings%20get%20calls%20and%20WhatsApp%20messages%20every%20day.%20Your%20website%20could%20show%20your%20stock%20much%20better%2C%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car%2C%20so%20buyers%20pick%20a%20car%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A//musa-webdev-website.vercel.app/%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 01:26"}, {"id": 977, "name": "Luxury Homes Real Estate", "place": "Office 405, Bay Square Building 8, Business Bay, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "RERA brokerage (ORN 25972) — AED 1.5B+ closed; ready + off-plan homes, Palm/Downtown/Marina", "phone": "+971 54 342 8773 -", "wa": "https://wa.me/971543428773?text=Hello%21%20I%20found%20Luxury%20Homes%20Real%20Estate%20in%20Business%20Bay%20-%20AED%201.5B%2B%20in%20closed%20sales%2C%20and%20viewings%20arranged%20on%20WhatsApp.%20Your%20listings%20page%20could%20convert%20more%20enquiries%20with%20searchable%20listings%2C%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20property%2C%20so%20investors%20enquire%20faster.%20I%20build%20fast%2C%20mobile-friendly%20property%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A//musa-webdev-website.vercel.app/%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 01:26"}, {"id": 978, "name": "Auram Prime", "place": "Office B-307, Y Z Building, Al Quoz Third, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Founder-led real-estate brokerage — buy/rent/new projects, whole-market advisory", "phone": "+971 58 589 8345", "wa": "https://wa.me/971585898345?text=Hello%21%20I%20found%20Auram%20Prime%20in%20Al%20Quoz%2C%20Dubai%20-%20founder-led%20property%20advisory%20helping%20buyers%20and%20investors%20decide%20with%20real%20numbers.%20Your%20website%20could%20convert%20more%20enquiries%20with%20searchable%20listings%2C%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20property.%20I%20build%20fast%2C%20mobile-friendly%20property%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A//musa-webdev-website.vercel.app/%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 01:26"}, {"id": 979, "name": "Throne Properties", "place": "Office 208, M2-2020 Building, Sheikh Zayed Rd, Al Quoz 3, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Licensed Dubai brokerage since 1988 (Licence No. 1176837) — Expo City, Mangrove Residences etc.", "phone": "+971 55 621 1393", "wa": "https://wa.me/971556211393?text=Hello%21%20I%20found%20Throne%20Properties%20in%20Dubai%20-%20licensed%20since%201988%2C%20and%20buyers%20get%20recent%20sales%20on%20WhatsApp.%20Your%20listings%20page%20could%20convert%20more%20enquiries%20with%20searchable%20listings%2C%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20property%2C%20so%20buyers%20enquire%20faster.%20I%20build%20fast%2C%20mobile-friendly%20property%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A//musa-webdev-website.vercel.app/%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 01:26"}, {"id": 980, "name": "SmartSpot", "place": "Bur Dubai, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Mobile phone & technology store — new + used iPhones, iPads, tablets, accessories", "phone": "+971 50 376 4765", "wa": "https://wa.me/971503764765?text=Hello%21%20I%20found%20SmartSpot%20in%20Bur%20Dubai%20-%20new%20and%20used%20iPhones%2C%20iPads%20and%20accessories%2C%20and%20customers%20ask%20you%20on%20WhatsApp%20before%20buying.%20Your%20website%20could%20sell%20much%20better%20with%20a%20proper%20online%20shop%20-%20every%20phone%20with%20exact%20model%2C%20storage%2C%20colour%20and%20price%2C%20plus%20a%20WhatsApp%20order%20button.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A//musa-webdev-website.vercel.app/%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 01:26"}, {"id": 981, "name": "Phone House FZE", "place": "Dubai Airport Free Zone (DAFZA), Dubai, UAE", "country": "UAE", "status": "CREATE", "type": "Mobile-phone trader/distributor — original & sealed Apple iPhones 14/15/16/17 Pro & Pro Max, wholesale & retai", "phone": "+971 56 186 6029", "wa": "https://wa.me/971561866029?text=Hello%21%20I%20saw%20Phone%20House%20FZE%20in%20DAFZA%20-%20original%20sealed%20iPhones%2014%20to%2017%20Pro%20Max%2C%20wholesale%20and%20retail.%20You%20sell%20on%20TikTok%20but%20have%20no%20website%20where%20buyers%20can%20browse%20your%20stock%20and%20prices%20first.%20I%20can%20build%20you%20a%20simple%20phone-shop%20website%20with%20models%2C%20prices%20and%20a%20WhatsApp%20order%20button%20on%20every%20phone%2C%20so%20buyers%20order%20before%20they%20message.%20Store%20website%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A//musa-webdev-website.vercel.app/%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 01:26"}, {"id": 982, "name": "SHA iPhone Gadget", "place": "Al Satwa, Dubai, UAE (near old Luneta restaurant)", "country": "UAE", "status": "CREATE", "type": "iPhone gadget seller — TikTok shop", "phone": "+971 563 812 408", "wa": "https://wa.me/971563812408?text=Hello%21%20I%20saw%20SHA%20iPhone%20Gadget%20in%20Al%20Satwa%2C%20Dubai%20-%20iPhones%20on%20TikTok%20with%20WhatsApp%20orders.%20You%20have%20no%20website%20where%20buyers%20can%20browse%20your%20phones%20and%20prices%20first.%20I%20can%20build%20you%20a%20simple%20phone-shop%20website%20with%20models%2C%20prices%20and%20a%20WhatsApp%20order%20button%20on%20every%20phone%2C%20so%20buyers%20order%20before%20they%20message.%20Store%20website%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A//musa-webdev-website.vercel.app/%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 01:26"}, {"id": 985, "name": "444 Approved Used", "place": "Wednesbury, West Midlands, UK", "country": "UK", "status": "CREATE", "type": "Used-car dealer — AA Approved, Trading Standards Approved; 2-year warranty + 12-month AA breakdown cover", "phone": "+44 121 540 2976", "wa": "https://wa.me/441215402976?text=Hello%21%20I%20found%20444%20Approved%20Used%20in%20Wednesbury%20-%20AA%20Approved%20dealer%20with%20quality%20cars%2C%20and%20buyers%20call%20or%20WhatsApp%20you%20for%20every%20car.%20Right%20now%20your%20cars%20only%20show%20on%20AA%20Cars%20and%20PistonHeads%20-%20your%20own%20website%20could%20show%20your%20full%20stock%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car%2C%20so%20buyers%20pick%20a%20car%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 07:26"}, {"id": 986, "name": "Hampshire Vans", "place": "Unit 188 Empress Road, Southampton SO14 0JY, UK", "country": "UK", "status": "IMPROVE", "type": "Used-van dealer — AA Approved + Trusted Dealer; 60-point pre-delivery inspection; home test drive service", "phone": "+44 7985 164 643", "wa": "https://wa.me/447985164643?text=Hello%21%20I%20found%20Hampshire%20Vans%20in%20Southampton%20-%20great%20stock%20of%20used%20vans%2C%20and%20buyers%20message%20you%20on%20WhatsApp%20for%20the%20quickest%20response.%20Your%20website%20could%20show%20your%20stock%20much%20better%2C%20with%20photos%2C%20prices%2C%20finance%20options%20and%20a%20WhatsApp%20button%20on%20every%20van%2C%20so%20buyers%20pick%20a%20van%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 07:26"}, {"id": 987, "name": "Prestige Motors Sales Ltd", "place": "200 Brook Drive, Green Park, Reading RG2 6UB, UK", "country": "UK", "status": "IMPROVE", "type": "Used-car dealer — VW Golf 1.4 TSI SE, 1 owner, full service history, fresh MOT; live video tours + nationwide", "phone": "+44 7894 996 397", "wa": "https://wa.me/447894996397?text=Hello%21%20I%20found%20Prestige%20Motors%20Sales%20in%20Reading%20-%20beautiful%20cars%20with%20full%20history%2C%20and%20buyers%20call%2C%20text%20or%20WhatsApp%20you.%20Your%20website%20could%20show%20your%20stock%20much%20better%2C%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car%2C%20so%20buyers%20pick%20a%20car%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 07:26"}, {"id": 988, "name": "Cars of Somerset", "place": "Somerset, UK", "country": "UK", "status": "IMPROVE", "type": "Specialist used-car dealer — supercars, prestige cars, Defenders, modern classics; buy & sell, vehicle sourcin", "phone": "+44 7818 246616", "wa": "https://wa.me/447818246616?text=Hello%21%20I%20found%20Cars%20of%20Somerset%20-%20specialist%20supercars%2C%20prestige%20cars%2C%20Defenders%20and%20modern%20classics%2C%20viewings%207%20days%20a%20week.%20Your%20website%20could%20show%20your%20stock%20much%20better%2C%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car%2C%20so%20buyers%20pick%20a%20car%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 07:26"}, {"id": 989, "name": "RW Motors", "place": "69 Mahon Road, Craigavon/Portadown, Northern Ireland, UK", "country": "UK", "status": "IMPROVE", "type": "Used-car dealer — finance available, part exchange welcome, warranty included", "phone": "+44 7590 238254", "wa": "https://wa.me/447590238254?text=Hello%21%20I%20found%20RW%20Motors%20in%20Portadown%20-%20great%20stock%20with%20finance%20available%2C%20part%20exchange%20welcome%20and%20warranty%20included.%20Your%20website%20could%20show%20your%20stock%20much%20better%2C%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car%2C%20so%20buyers%20pick%20a%20car%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 07:26"}, {"id": 990, "name": "Habitat Automotive", "place": "London IG11 0JS, UK (Gants Hill / Goodmayes / East Ham)", "country": "UK", "status": "IMPROVE", "type": "Used-car dealer — London, viewing by appointment; current stock listed on own site", "phone": "+44 7467 956011", "wa": "https://wa.me/447467956011?text=Hello%21%20I%20found%20Habitat%20Automotive%20in%20London%20-%20quality%20used%20cars%2C%20and%20buyers%20speak%20to%20you%20directly%20before%20arranging%20a%20viewing.%20Your%20website%20could%20show%20your%20stock%20much%20better%2C%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car%2C%20so%20buyers%20pick%20a%20car%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 07:26"}, {"id": 991, "name": "Timeless Properties", "place": "Office 804B, Shangri La Offices, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Luxury real-estate brokerage — bespoke luxury villas/apartments, 25-year legacy, award-winning", "phone": "+971 58 591 3970", "wa": "https://wa.me/971585913970?text=Hello%21%20I%20found%20Timeless%20Properties%20in%20Dubai%20-%20award-winning%20luxury%20real%20estate%20with%20a%2025-year%20legacy%2C%20led%20by%20Adam%20Farani.%20Your%20website%20could%20show%20your%20villas%20and%20apartments%20much%20better%2C%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20listing%2C%20so%20buyers%20enquire%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20property%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 07:26"}, {"id": 992, "name": "Casa Mori", "place": "11 Dempsey Road, #01-17, Singapore 249673", "country": "Singapore", "status": "IMPROVE", "type": "New restaurant — Singaporean-Spanish fusion by Chefs Willin Low & Jose Alonso; set lunch $35++, brunch from $1", "phone": "+65 8993 6049", "wa": "https://wa.me/6589936049?text=Hello%21%20I%20found%20Casa%20Mori%20at%20Dempsey%20Hill%20-%20Singaporean-Spanish%20dining%20by%20Chefs%20Willin%20Low%20and%20Jose%20Alonso%2C%20and%20guests%20book%20by%20phone%20or%20WhatsApp.%20Your%20restaurant%20could%20take%20orders%20and%20bookings%20online%20much%20better%2C%20with%20your%20menu%2C%20photos%20and%20a%20WhatsApp%20button%2C%20so%20guests%20order%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20restaurant%20websites%20with%20online%20ordering%20from%20~%2450%20%28Rs%2015%2C000%29%2C%20starting%20price%2C%20negotiable.%20Demo%20of%20my%20work%3A%20https%3A%2F%2Ffood-ordering-website-dun.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 07:26"}, {"id": 993, "name": "Rasool Nauman", "place": "Pakistan (Facebook buyer)", "country": "Pakistan", "status": "UNKNOWN", "type": "GENUINE BUYER — text-only post (Urdu/Hindi) stating he needs a web developer; no business name/type given, no", "phone": "+92 319 5783138", "wa": "https://wa.me/923195783138?text=Hi%20Rasool%2C%20I%20saw%20your%20post%20looking%20for%20a%20web%20developer.%20I%27m%20Zaib%2C%20a%20web%20developer%20%E2%80%94%20I%20build%20fast%2C%20mobile-friendly%20business%20websites%20from%20Rs%2010%2C000%20%28~%2435%29%20starting%2C%20price%20negotiable.%20Demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 994, "name": "Wihardja", "place": "Singapore", "country": "Singapore", "status": "IMPROVE", "type": "Solid teak & suar furniture — made in own Indonesian factory, custom sizes/finishes, 60–90 day custom pieces", "phone": "+65 6922 4588", "wa": "https://wa.me/6569224588?text=Hello%21%20I%20found%20Wihardja%20in%20Singapore%20%E2%80%94%20beautiful%20solid%20teak%20furniture%2C%20custom%20sizes%20from%20your%20own%20factory%2C%20but%20not%20every%20design%20is%20online%20yet.%20A%20full%20online%20catalogue%20with%20custom-order%20forms%20and%20WhatsApp%20ordering%20would%20let%20customers%20browse%20and%20order%20before%20visiting.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 995, "name": "UK Furniture Online", "place": "Manchester, UK", "country": "UK", "status": "IMPROVE", "type": "Online furniture store — sofas/beds/dining/wardrobes, UK-wide free delivery on many items, cash on delivery, 1", "phone": "+44 7551 137162", "wa": "https://wa.me/447551137162?text=Hello%21%20I%20found%20UK%20Furniture%20Online%20in%20Manchester%20%E2%80%94%20sofas%2C%20beds%20and%20dining%20sets%20with%20UK-wide%20free%20delivery%2C%20cash%20on%20delivery%20and%201-year%20warranty.%20A%20cleaner%2C%20faster%20website%20with%20clear%20prices%2C%20dimensions%20and%20WhatsApp%20help%20would%20turn%20more%20browsers%20into%20orders.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 996, "name": "Hugo Cars (Hugocars)", "place": "Ashbourne, Co. Meath, Ireland", "country": "Ireland", "status": "IMPROVE", "type": "Used-car dealer — Ireland's FIRST home-inspection delivery (car brought to buyer anywhere in Ireland, 60 priva", "phone": "+353 87 117 1219", "wa": "https://wa.me/353871171219?text=Hello%21%20I%20found%20Hugo%20Cars%20in%20Ashbourne%20%E2%80%94%20Ireland%27s%20first%20home-inspection%20delivery%2C%2060%20private%20minutes%20to%20inspect%20and%20test-drive%2C%20plus%20AA%20certification.%20Your%20website%20could%20show%20that%20delivery%20service%2C%20your%20stock%20and%20finance%20options%20much%20better%2C%20with%20a%20WhatsApp%20button%20on%20every%20car%2C%20so%20buyers%20enquire%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 997, "name": "Bingoo (Blue Sky Phones Co. LLC)", "place": "Deira, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Multi-brand mobile/electronics retailer — 2 shops in Deira, free UAE delivery over AED 500, 1–2 day delivery", "phone": "+971 50 800 8483", "wa": "https://wa.me/971508008483?text=Hello%21%20I%20found%20Bingoo%20in%20Deira%2C%20Dubai%20%E2%80%94%20multi-brand%20mobiles%20with%20free%20UAE%20delivery%20over%20AED%20500%20and%20Tabby%2FCOD.%20Your%20website%20could%20sell%20more%20phones%20online%20with%20clearer%20phone%20pages%2C%20WhatsApp%20ordering%20and%20faster%20checkout.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 998, "name": "GTA Phones", "place": "Mississauga / Toronto, Canada", "country": "Canada", "status": "IMPROVE", "type": "Pre-owned/unlocked iPhone & Samsung from $149.99 — GTA pickup in Mississauga (7171 Torbram Rd Unit #25), servi", "phone": "+1 905 715 5512", "wa": "https://wa.me/19057155512?text=Hello%21%20I%20found%20GTA%20Phones%20in%20Mississauga%20%E2%80%94%20unlocked%20iPhones%20and%20Samsung%20from%20%24149.99%20with%20local%20pickup.%20A%20faster%2C%20clearer%20website%20with%20phone%20condition%2C%20storage%20and%20WhatsApp%20ordering%20would%20help%20Toronto%20buyers%20choose%20and%20order%20in%20minutes.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 999, "name": "Apex Motors", "place": "Batterstown / Meath (Exit 6, M50), Ireland", "country": "Ireland", "status": "IMPROVE", "type": "AA-Approved independent dealership — 300+ vehicles in stock, all cars through AA-approved 101-point safety che", "phone": "+353 87 187 7781", "wa": "https://wa.me/353871877781?text=Hello%21%20I%20found%20Apex%20Motors%20in%20Meath%20%E2%80%94%20300%2B%20vehicles%20in%20stock%2C%20AA-approved%20101-point%20safety%20check%2C%20finance%20arranged%20and%20nationwide%20delivery.%20Your%20website%20could%20show%20your%20full%20stock%20much%20better%2C%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car%2C%20so%20buyers%20pick%20a%20car%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 1000, "name": "Leinster Motor Group", "place": "Clondalkin, Dublin, Ireland", "country": "Ireland", "status": "IMPROVE", "type": "Used-car dealership, Red Cow Interchange, Dublin 22 — 120 vehicles in stock (stock updated 7 Dec 2026), 20+ ye", "phone": "+353 87 092 5525", "wa": "https://wa.me/353870925525?text=Hello%21%20I%20found%20Leinster%20Motor%20Group%20in%20Dublin%20%E2%80%94%20120%20vehicles%20in%20stock%2C%2020%2B%20years%20in%20the%20motor%20trade%2C%2027%20brands.%20Your%20website%20could%20show%20your%20stock%20much%20better%2C%20with%20photos%2C%20prices%2C%20finance%20options%20and%20a%20WhatsApp%20button%20on%20every%20car%2C%20so%20buyers%20pick%20a%20car%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 1001, "name": "Hunt Homes by Sajawal", "place": "Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Personal Dubai real-estate advisory by Muhammad Sajawal Bashir — RERA-certified broker, ACCA-qualified, 13+ ye", "phone": "+971 58 869 4900", "wa": "https://wa.me/971588694900?text=Hello%21%20I%20found%20Hunt%20Homes%20in%20Dubai%20%E2%80%94%20RERA-certified%20personal%20advisory%2C%2013%2B%20years%2C%20AED%20321M%2B%20in%20sales.%20Your%20website%20could%20sell%20that%20trust%20even%20harder%2C%20with%20your%20track%20record%2C%20areas%20and%20listings%20up%20front%20and%20a%20WhatsApp%20button%20on%20every%20property%2C%20so%20investors%20enquire%20faster.%20I%20build%20fast%2C%20mobile-friendly%20property%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 1002, "name": "Tiale Real Estate", "place": "Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Dubai brokerage specialising in luxury homes, high-ROI investments and premium off-plan properties; CEO-led, d", "phone": "+971 54 200 6116", "wa": "https://wa.me/971542006116?text=Hello%21%20I%20found%20Tiale%20Real%20Estate%20in%20Dubai%20%E2%80%94%20luxury%20homes%20and%20high-ROI%20off-plan%20properties%20with%20CEO-led%2C%20data-driven%20advice.%20Your%20website%20could%20showcase%20your%20luxury%20listings%20much%20better%2C%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20property%2C%20so%20serious%20buyers%20enquire%20faster.%20I%20build%20fast%2C%20mobile-friendly%20property%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 1003, "name": "OBA Mobile Phones & Computers Trading LLC", "place": "Deira, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "New + used mobiles, laptops, computers, gaming and accessories — in-store in Deira + online across UAE, open S", "phone": "+971 50 549 1900", "wa": "https://wa.me/971505491900?text=Hello%21%20I%20found%20OBA%20Mobile%20in%20Deira%2C%20Dubai%20%E2%80%94%20new%20and%20used%20mobiles%2C%20laptops%2C%20computers%20and%20gaming%20gear%2C%20open%20till%2023%3A00.%20Your%20website%20could%20show%20your%20stock%2C%20prices%20and%20WhatsApp%20ordering%20much%20more%20clearly%2C%20so%20UAE%20customers%20buy%20without%20calling%20first.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 1004, "name": "Boland Carlow", "place": "Carlow, Ireland", "country": "Ireland", "status": "IMPROVE", "type": "Used-car dealer claiming Ireland's widest selection / leading name in the southeast — hatchbacks, saloons, SUV", "phone": "+353 86 079 0208", "wa": "https://wa.me/353860790208?text=Hello%21%20I%20found%20Boland%20Carlow%20%E2%80%94%20Ireland%27s%20widest%20selection%20of%20used%20cars%2C%20hatchbacks%2C%20saloons%2C%20SUVs%20and%20hybrids.%20A%20faster%2C%20clearer%20website%20would%20turn%20more%20browsers%20into%20WhatsApp%20enquiries%2C%20with%20your%20full%20range%2C%20search%20and%20a%20WhatsApp%20button%20on%20every%20car.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 1005, "name": "Zoysen Furniture Ltd", "place": "London, UK", "country": "UK", "status": "CREATE", "type": "Brand-new sofas (Dylan 3+2, corner/L-shape, Liverpool corner) — fully wrapped + cardboard-protected delivery", "phone": "+44 7552 092537", "wa": "https://wa.me/447552092537?text=Hello%21%20I%20found%20Zoysen%20Furniture%20in%20London%20%E2%80%94%20brand-new%20sofa%20sets%20with%20next-day%20UK%20delivery%2C%20selling%20on%20Gumtree.%20Without%20your%20own%20website%2C%20every%20buyer%20must%20message%20first%20and%20you%20lose%20Google%20customers.%20I%20can%20build%20you%20a%20proper%20website%20with%20your%20sofa%20range%2C%20prices%20and%20WhatsApp%20ordering%2C%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 09:41"}, {"id": 1006, "name": "Auto Direct", "place": "Houston, TX, USA", "country": "USA", "status": "IMPROVE", "type": "Used-car dealer — 2 Houston locations, 200+ units (trucks, SUVs, sedans), financing for all credit types", "phone": "+1 (281) 830-5086", "wa": "https://wa.me/12818305086?text=Hello%21%20I%20found%20Auto%20Direct%20in%20Houston%20%E2%80%94%20200%2B%20cars%20across%202%20locations%20with%20financing%20for%20all%20credit%20types%2C%20and%20buyers%20already%20message%20you%20on%20WhatsApp.%20Your%20site%20lives%20on%20a%20demo%20domain%20though%20%E2%80%94%20a%20fast%2C%20branded%20car-listings%20site%20with%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car%20would%20convert%20far%20better.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1007, "name": "MotorCorp", "place": "Dublin, Ireland", "country": "Ireland", "status": "IMPROVE", "type": "Used-car dealer — premium stock (Audi A6 €69,990 listed), 7 years on DoneDeal, strong customer-service reviews", "phone": "+353 87 430 4637", "wa": "https://wa.me/353874304637?text=Hello%21%20I%20found%20MotorCorp%20in%20Dublin%20%E2%80%94%20premium%20stock%20and%20great%20customer-service%20reviews%20on%20DoneDeal.%20Your%20site%20is%20a%20basic%20dealer%20template%20though%20%E2%80%94%20a%20modern%20site%20with%20live%20stock%2C%20finance%20options%20and%20WhatsApp-first%20enquiries%20would%20turn%20that%20reputation%20into%20direct%20sales%20instead%20of%20DoneDeal%20fees.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1008, "name": "Naas Road Autos", "place": "Dublin, Ireland", "country": "Ireland", "status": "IMPROVE", "type": "Used-car dealer, est. 1991 — SIMI + AA Approved Dealer 2026, finance on every car, 35-year trusted name", "phone": "+353 89 238 8055", "wa": "https://wa.me/353892388055?text=Hello%21%20I%20found%20Naas%20Road%20Autos%20in%20Dublin%20%E2%80%94%20a%20trusted%20name%20since%201991%20with%20SIMI%20and%20AA%20approval%2C%20and%20finance%20on%20every%20car.%20Your%20website%20could%20show%20those%20badges%20off%20much%20better%2C%20with%20your%20stock%2C%20finance%20options%20and%20WhatsApp%20video-viewing%20booking%2C%20so%20buyers%20pick%20a%20car%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1009, "name": "BSG Autos", "place": "Dublin, Ireland", "country": "Ireland", "status": "IMPROVE", "type": "Independent used-car dealer, est. 2024 — 74 Google reviews, finance specialists, open 7 days", "phone": "+353 85 773 3446", "wa": "https://wa.me/353857733446?text=Hello%21%20I%20found%20BSG%20Autos%20in%20Dublin%20%E2%80%94%20a%20fast-growing%20dealer%20with%2074%20Google%20reviews%20and%20finance%20specialists%2C%20open%207%20days.%20Your%20website%20could%20put%20those%205-star%20reviews%20front%20and%20centre%20with%20instant%20WhatsApp%20finance%20enquiries%2C%20so%20you%20own%20your%20customers%20instead%20of%20renting%20them%20from%20marketplaces.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1010, "name": "Motors&co", "place": "Australia", "country": "Australia", "status": "IMPROVE", "type": "Car dealer (new, licence pending) — WhatsApp-first contact, fresh business needing a full online presence", "phone": "+61 410 749 997", "wa": "https://wa.me/61410749997?text=Hello%21%20I%20found%20Motors%26co%20in%20Australia%20%E2%80%94%20you%20are%20mid-launch%20and%20already%20taking%20WhatsApp%20enquiries%2C%20but%20your%20site%20is%20still%20just%20a%20draft%20terms%20page.%20A%20complete%20dealer%20site%20with%20live%20stock%20and%20WhatsApp%20buttons%20now%20would%20catch%20you%20at%20exactly%20the%20right%20moment.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1011, "name": "Floryda.eu (Activa Realty)", "place": "Boca Raton, FL, USA", "country": "USA", "status": "IMPROVE", "type": "Polish-speaking real-estate agency, South Florida since 2011 — buying/selling, investment consulting, rentals", "phone": "+1 (561) 900-8050", "wa": "https://wa.me/15619008050?text=Hello%21%20I%20found%20Floryda.eu%20%28Activa%20Realty%29%20in%20Boca%20Raton%20%E2%80%94%20serving%20Polish%20investors%20buying%20in%20Florida%20since%202011.%20A%20clean%20multilingual%20property%20site%20with%20listings%2C%20WhatsApp%20enquiry%20and%20investment%20guides%20in%20Polish%20and%20English%20would%20bring%20you%20more%20qualified%20buyers.%20I%20build%20fast%2C%20mobile-friendly%20property%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1012, "name": "Cashflow in Miami Realty (Andrey Rossin)", "place": "North Miami Beach, FL, USA", "country": "USA", "status": "IMPROVE", "type": "Licensed Florida broker since 2003 — luxury homes, pre-construction, land, investment property across Miami-Da", "phone": "+1 (786) 942-0502", "wa": "https://wa.me/17869420502?text=Hello%21%20I%20found%20Cashflow%20in%20Miami%20Realty%20%E2%80%94%2023%20years%20selling%20luxury%20Miami%20property%2C%20pre-construction%20and%20investment%20homes.%20A%20luxury%20site%20deserves%20a%20luxury%20design%2C%20not%20a%20template%20%E2%80%94%20a%20fast%2C%20elegant%20listings%20site%20with%20maps%2C%20WhatsApp%20enquiry%20and%20pre-construction%20showcases%20would%20match%20your%20%241M%2B%20properties.%20I%20build%20fast%2C%20mobile-friendly%20property%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1013, "name": "Kyma Beach Dubai", "place": "Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Premium beach restaurant — New Year's Eve dining, AED 1,200 minimum spend, high-end clientele, bookings via Wh", "phone": "+971 50 855 0677", "wa": "https://wa.me/971508550677?text=Hello%21%20I%20found%20Kyma%20Beach%20Dubai%20%E2%80%94%20premium%20beach%20dining%20with%20big-ticket%20events%20like%20New%20Year%27s%20Eve%2C%20and%20bookings%20already%20coming%20through%20WhatsApp.%20A%20slick%20site%20with%20online%20table%20booking%20and%20event%20packages%20would%20cut%20your%20manual%20booking%20work%20and%20upsell%20those%20evenings%20automatically.%20I%20build%20fast%2C%20mobile-friendly%20restaurant%20websites%20with%20online%20ordering%20from%20~%2450%20%28Rs%2015%2C000%29%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Ffood-ordering-website-dun.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1014, "name": "Leslie Motor Co.", "place": "Dallas, TX, USA", "country": "USA", "status": "IMPROVE", "type": "Family-run used-car dealer, Dallas–Fort Worth — sedans, SUVs, trucks, convertibles, budget cars under $5,000 t", "phone": "+1 (315) 367-2420", "wa": "https://wa.me/13153672420?text=Hello%21%20I%20found%20Leslie%20Motor%20Co.%20in%20Dallas%20%E2%80%94%20family-run%20dealer%20with%2024%2F7%20WhatsApp%20support%20and%20live%20walk-around%20videos%2C%20a%20great%20selling%20point.%20Your%20site%20sits%20on%20a%20shared%20platform%20subdomain%20though%20%E2%80%94%20a%20proper%20branded%20site%20with%20your%20own%20inventory%2C%20payment%20calculator%20and%20WhatsApp%20on%20every%20car%20would%20build%20more%20trust.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1015, "name": "Texas Auto Corporation", "place": "Houston, TX, USA", "country": "USA", "status": "IMPROVE", "type": "Used/luxury car dealer — Rolls-Royce Cullinan $449,990 listed; 9332 Alberene Dr, Houston, TX 77074; active soc", "phone": "+1 (832) 900-2297", "wa": "https://wa.me/18329002297?text=Hello%21%20I%20found%20Texas%20Auto%20Corporation%20in%20Houston%20%E2%80%94%20you%20sell%20%24450k%20cars%2C%20but%20your%20site%20looks%20like%20everyone%20else%27s.%20A%20fast%2C%20luxury-feel%20listings%20site%20with%20big%20photos%2C%20prices%20and%20WhatsApp%20enquiry%20on%20every%20car%20would%20match%20your%20stock.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1016, "name": "Silver Houses", "place": "Florida, USA", "country": "USA", "status": "IMPROVE", "type": "Real-estate agent — personal service, solo agent with a basic site (silverhouses.com)", "phone": "+1 (561) 929-5799", "wa": "https://wa.me/15619295799?text=Hello%21%20I%20found%20Silver%20Houses%20in%20Florida%20%E2%80%94%20your%20personal-service%20approach%20is%20your%20edge%2C%20but%20your%20site%20doesn%27t%20show%20it.%20A%20clean%2C%20fast%20site%20with%20your%20listings%2C%20WhatsApp%20contact%20and%20viewing%20booking%20would%20turn%20more%20browsers%20into%20buyers.%20I%20build%20fast%2C%20mobile-friendly%20property%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1017, "name": "Soft Touch Beds Ltd", "place": "Wakefield, UK", "country": "UK", "status": "CREATE", "type": "Furniture/sofa seller — registered UK Ltd company (No. 11129358), UK-wide delivery, cash on delivery; brand-ne", "phone": "+44 7763 342919", "wa": "https://wa.me/447763342919?text=Hello%21%20I%20found%20Soft%20Touch%20Beds%20in%20Wakefield%20%E2%80%94%20a%20registered%20company%20selling%20brand-new%20sofas%20nationwide%20with%20cash%20on%20delivery%2C%20but%20only%20through%20Gumtree.%20Without%20your%20own%20website%2C%20every%20sale%20depends%20on%20adverts.%20I%20can%20build%20you%20a%20proper%20online%20store%20with%20your%20sofa%20range%2C%20prices%20and%20WhatsApp%20ordering%2C%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1018, "name": "Araid Technology Sdn Bhd", "place": "Sibu, Sarawak, Malaysia", "country": "Malaysia", "status": "CREATE", "type": "Computer/electronics store — PCs, SSDs, monitors, headsets; 269 reviews, 5.0 stars; Delta Mall, Sibu; Facebook", "phone": "+60 16 879 4101", "wa": "https://wa.me/60168794101?text=Hello%21%20I%20found%20Araid%20Technology%20in%20Sibu%20%E2%80%94%20the%20best-reviewed%20computer%20shop%20in%20town%20with%20269%20five-star%20reviews%2C%20but%20no%20website%20at%20all.%20An%20online%20store%20showing%20your%20PC%20builds%20and%20parts%20with%20WhatsApp%20ordering%20would%20let%20those%20reviews%20sell%20for%20you%20beyond%20walk-in%20mall%20traffic.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1019, "name": "VansWest", "place": "Perth, Australia", "country": "Australia", "status": "IMPROVE", "type": "JDM van/car importer & retailer — 100+ premium vehicles in stock, WA's top JDM importer, Instagram/Facebook-dr", "phone": "+61 415 527 777", "wa": "https://wa.me/61415527777?text=Hello%21%20I%20found%20VansWest%20in%20Perth%20%E2%80%94%20WA%27s%20top%20JDM%20importer%20with%20100%2B%20premium%20vehicles%2C%20still%20selling%20mainly%20through%20social%20DMs.%20A%20proper%20stock%20site%20with%20search%2C%20filters%20and%20WhatsApp%20enquiry%20on%20every%20vehicle%20would%20turn%20your%20cars%20into%2024%2F7%20sales%20instead%20of%20DM-by-DM%20work.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1020, "name": "Cell 2 Sell", "place": "Mississauga, ON, Canada", "country": "Canada", "status": "IMPROVE", "type": "Independent mobile phone shop — iPhones, watches, laptops, gadgets & accessories; 1616 Matheson Blvd #3, Missi", "phone": "+1 (647) 544-4555", "wa": "https://wa.me/16475444555?text=Hello%21%20I%20found%20Cell%202%20Sell%20in%20Mississauga%20%E2%80%94%20you%20stock%20the%20latest%20iPhones%20and%20gadgets%2C%20but%20your%20site%20is%20basic.%20A%20fast%20online%20store%20with%20prices%2C%20stock%20and%20WhatsApp%20ordering%20would%20let%20customers%20buy%20before%20they%20visit.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"}, {"id": 1021, "name": "Wintronic Ltd", "place": "Mississauga, ON, Canada", "country": "Canada", "status": "UNKNOWN", "type": "Electronics/mobile wholesale & retail — 6720 Davand Dr #4&5, Mississauga; Mon–Fri 10am–5pm; no findable websit", "phone": "+1 (416) 456-2134", "wa": "https://wa.me/14164562134?text=Hello%21%20I%20found%20Wintronic%20in%20Mississauga%20%E2%80%94%20a%20wholesale%20electronics%20dealer.%20A%20simple%20catalogue%20site%20with%20your%20products%2C%20bulk%20prices%20and%20WhatsApp%20ordering%20would%20bring%20you%20orders%20beyond%20phone%20calls.%20I%20build%20fast%2C%20mobile-friendly%20business%20websites%20from%20~%2435%2C%20starting%20price%2C%20negotiable.%20Demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20-%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 10:24"},
+{"id": 1022, "name": "Revline Cars", "place": "Sheffield, UK", "country": "UK", "status": "IMPROVE", "type": "Used-car dealer — handpicked cars, honest descriptions, viewings by appointment", "phone": "+44 7841 652703", "wa": "https://wa.me/447841652703?text=Hello%21%20I%20found%20Revline%20Cars%20in%20Sheffield%20%E2%80%94%20handpicked%20cars%20with%20honest%20descriptions%20and%20viewings%20by%20appointment.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1023, "name": "Dream Motoring World Ltd", "place": "Wimbledon / Croydon, London, UK", "country": "UK", "status": "IMPROVE", "type": "Used-car dealer — two showrooms (Wimbledon + Croydon), cars for all budgets", "phone": "+44 7399 656011", "wa": "https://wa.me/447399656011?text=Hello%21%20I%20found%20Dream%20Motoring%20World%20in%20London%20%E2%80%94%20two%20showrooms%20in%20Wimbledon%20and%20Croydon%20with%20cars%20for%20all%20budgets.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1024, "name": "Hampshire Car Trader", "place": "Southampton, UK", "country": "UK", "status": "IMPROVE", "type": "Used-car dealer — quality used cars and vans, buy / sell / part-exchange", "phone": "+44 7754 512494", "wa": "https://wa.me/447754512494?text=Hello%21%20I%20found%20Hampshire%20Car%20Trader%20in%20Southampton%20%E2%80%94%20quality%20used%20cars%20and%20vans%20with%20buy%2C%20sell%20and%20part-exchange.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1025, "name": "Honest Wheels", "place": "Dublin 11, Ireland", "country": "Ireland", "status": "IMPROVE", "type": "Used-car dealer — nationwide delivery, stock updated weekly on own site", "phone": "+353 85 754 0000", "wa": "https://wa.me/353857540000?text=Hello%21%20I%20found%20Honest%20Wheels%20in%20Dublin%20%E2%80%94%20nationwide%20delivery%20and%20stock%20updated%20weekly.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1026, "name": "Kildaragh Cars Ltd", "place": "Newbridge, Co. Kildare, Ireland", "country": "Ireland", "status": "IMPROVE", "type": "Used-car dealer — SIMI member, DoneDeal Trusted Dealer, finance available", "phone": "+353 87 258 7191", "wa": "https://wa.me/353872587191?text=Hello%21%20I%20found%20Kildaragh%20Cars%20in%20Newbridge%20%E2%80%94%20SIMI%20member%20and%20DoneDeal%20Trusted%20Dealer%20with%20finance%20available.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1027, "name": "Michael Conroy Motors", "place": "Belmullet, Co. Mayo, Ireland", "country": "Ireland", "status": "IMPROVE", "type": "Used-car dealer — family-run 15+ years, in-house finance, nationwide delivery", "phone": "+353 85 778 5268", "wa": "https://wa.me/353857785268?text=Hello%21%20I%20found%20Michael%20Conroy%20Motors%20in%20Belmullet%20%E2%80%94%20family-run%2015%2B%20years%20with%20in-house%20finance%20and%20nationwide%20delivery.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1028, "name": "CMC Car Sales", "place": "Limerick, Ireland", "country": "Ireland", "status": "IMPROVE", "type": "Used-car dealer — 12+ years, warranted, serviced, history-checked vehicles", "phone": "+353 86 029 3967", "wa": "https://wa.me/353860293967?text=Hello%21%20I%20found%20CMC%20Car%20Sales%20in%20Limerick%20%E2%80%94%2012%2B%20years%20trading%20warranted%2C%20serviced%20and%20history-checked%20vehicles.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1029, "name": "Bournemouth Car Sales", "place": "Bournemouth, Dorset, UK", "country": "UK", "status": "IMPROVE", "type": "Used-car dealer — AutoTrader Retailer Awards 2026 winner, 300+ 5-star reviews, 6-month AA warranty", "phone": "+44 7948 484444", "wa": "https://wa.me/447948484444?text=Hello%21%20I%20found%20Bournemouth%20Car%20Sales%20in%20Bournemouth%20%E2%80%94%20AutoTrader%20Retailer%20Awards%202026%20winner%20with%20300%2B%205-star%20reviews%20and%20a%206-month%20AA%20warranty%20on%20every%20car.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1030, "name": "NAHY Real Estate", "place": "Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Real estate — RERA brokerage, 5.0 stars from 132 reviews; off-plan + resale specialist", "phone": "+971 55 650 7737", "wa": "https://wa.me/971556507737?text=Hello%21%20I%20found%20NAHY%20Real%20Estate%20in%20Dubai%20%E2%80%94%20RERA%20brokerage%20with%205.0%20stars%20from%20132%20reviews%2C%20off-plan%20and%20resale%20specialist.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1031, "name": "Luxury Falcon Properties", "place": "Jumeirah 1, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Real estate — luxury properties in Jumeirah 1, advisors in Arabic, English, Hindi, Turkish", "phone": "+971 58 697 0000", "wa": "https://wa.me/971586970000?text=Hello%21%20I%20found%20Luxury%20Falcon%20Properties%20in%20Dubai%20%E2%80%94%20luxury%20properties%20in%20Jumeirah%201%20with%20advisors%20in%20four%20languages.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1032, "name": "Dourado Luxury Cars", "place": "Al Quoz, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Luxury car dealer — 300+ luxury/sport cars (Rolls Royce, Bentley, Lamborghini, Ferrari, Porsche)", "phone": "+971 54 706 5448", "wa": "https://wa.me/971547065448?text=Hello%21%20I%20found%20Dourado%20Luxury%20Cars%20in%20Dubai%20%E2%80%94%20300%2B%20luxury%20and%20sport%20cars%20in%20stock%20%E2%80%94%20Rolls%20Royce%2C%20Bentley%2C%20Lamborghini%2C%20Ferrari%20and%20Porsche.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1033, "name": "DuuD Telecom", "place": "Deira, Dubai / Ajman, UAE", "country": "UAE", "status": "IMPROVE", "type": "Mobile & electronics — 5 shops, iPhone/Samsung/HONOR, trade-in/exchange, UAE-wide delivery", "phone": "+971 55 112 3324", "wa": "https://wa.me/971551123324?text=Hello%21%20I%20found%20DuuD%20Telecom%20in%20Dubai%20%E2%80%94%205%20shops%20across%20Ajman%20and%20Dubai%20with%20iPhone%2C%20Samsung%20and%20HONOR%20plus%20trade-in%20and%20UAE-wide%20delivery.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1034, "name": "The Bhukkad Café", "place": "Jebel Ali, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Restaurant / café — largest Bhukkad branch, shisha lounge, live music, catering buffets", "phone": "+971 58 196 6546", "wa": "https://wa.me/971581966546?text=Hello%21%20I%20found%20The%20Bhukkad%20Caf%C3%A9%20in%20Dubai%20%E2%80%94%20the%20largest%20Bhukkad%20branch%20with%20a%20shisha%20lounge%2C%20live%20music%20nights%20and%20catering%20buffets.%20Your%20website%20could%20take%20orders%20online%20with%20your%20full%20menu%2C%20photos%20and%20WhatsApp%20ordering%2C%20so%20more%20customers%20order%20directly%20from%20you.%20Restaurant%20websites%20with%20online%20ordering%20from%20Rs%2015%2C000%20%2F%20%2450%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Ffood-ordering-website-dun.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20upgrade%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1035, "name": "Aylla Seafood Restaurant & Cafe", "place": "Deira, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Seafood restaurant + café — seats 400 outdoors / 200 indoors, shisha, fresh juices", "phone": "+971 55 733 4508", "wa": "https://wa.me/971557334508?text=Hello%21%20I%20found%20Aylla%20Seafood%20Restaurant%20%26%20Cafe%20in%20Dubai%20%E2%80%94%20seafood%20restaurant%20and%20caf%C3%A9%20seating%20400%20outdoors%20with%20shisha%20and%20fresh%20juices.%20Your%20website%20could%20take%20orders%20online%20with%20your%20full%20menu%2C%20photos%20and%20WhatsApp%20ordering%2C%20so%20more%20customers%20order%20directly%20from%20you.%20Restaurant%20websites%20with%20online%20ordering%20from%20Rs%2015%2C000%20%2F%20%2450%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Ffood-ordering-website-dun.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20upgrade%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1036, "name": "Msakin Rikaz Real Estate", "place": "Riyadh, Saudi Arabia", "country": "Saudi Arabia", "status": "CREATE", "type": "Real estate — East Riyadh villas, e.g. personal-built villa in Al Fayha, 700 m², SAR 3,200,000", "phone": "+966 50 665 6563", "wa": "https://wa.me/966506656563?text=Hello%21%20I%20found%20Msakin%20Rikaz%20Real%20Estate%20in%20Riyadh%20%E2%80%94%20East%20Riyadh%20villas%20%E2%80%94%20including%20a%20personal-built%20villa%20in%20Al%20Fayha%20on%20700%20m%C2%B2%20land.%20You%20don%27t%20have%20a%20website%20yet%20%E2%80%94%20I%20can%20build%20you%20one%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20customers%20find%20you%20and%20message%20you%20directly.%20Business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20one%20for%20your%20business%3F", "round": "10 Dec 12:01"},
+{"id": 1037, "name": "Qarar Real Estate Services", "place": "Doha, Qatar", "country": "Qatar", "status": "IMPROVE", "type": "Real estate — sales, leasing, property management, valuation, foreign-investor support", "phone": "+974 7117 1124", "wa": "https://wa.me/97471171124?text=Hello%21%20I%20found%20Qarar%20Real%20Estate%20Services%20in%20Doha%20%E2%80%94%20sales%2C%20leasing%2C%20property%20management%20and%20valuation%20with%20foreign-investor%20support.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1038, "name": "Texas Country Motors Inc", "place": "McAllen, TX, USA", "country": "USA", "status": "IMPROVE", "type": "Used-car dealer — Buy Here Pay Here / in-house financing, bilingual English–Spanish", "phone": "+1 956 971 0900", "wa": "https://wa.me/19569710900?text=Hello%21%20I%20found%20Texas%20Country%20Motors%20in%20McAllen%2C%20Texas%20%E2%80%94%20Buy%20Here%20Pay%20Here%20in-house%20financing%2C%20bilingual%20English%E2%80%93Spanish%2C%20all%20vehicles%20clean%20titles.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1039, "name": "Mr Jay Autos LLC", "place": "Dallas, TX, USA", "country": "USA", "status": "IMPROVE", "type": "Luxury car dealer — 630K Instagram followers, sells and ships worldwide, 3,000+ cars/year", "phone": "+1 214 931 6346", "wa": "https://wa.me/12149316346?text=Hello%21%20I%20found%20Mr%20Jay%20Autos%20in%20Dallas%20%E2%80%94%20630K%20Instagram%20followers%2C%20selling%20and%20shipping%20luxury%20cars%20worldwide%20%E2%80%94%203%2C000%2B%20cars%20a%20year.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1040, "name": "Cars4Sydney", "place": "Villawood / Sydney, NSW, Australia", "country": "Australia", "status": "IMPROVE", "type": "Used-car dealer — Japanese hybrid imports specialist, 34 vehicles, 1-year warranty", "phone": "+61 432 159 999", "wa": "https://wa.me/61432159999?text=Hello%21%20I%20found%20Cars4Sydney%20in%20Sydney%20%E2%80%94%20Japanese%20hybrid%20imports%20specialist%20with%2034%20vehicles%20in%20stock%20and%20a%201-year%20warranty.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1041, "name": "SydneyCars", "place": "Botany, Sydney, NSW, Australia", "country": "Australia", "status": "IMPROVE", "type": "Used-car dealer — family-owned, 20+ years, 90+ 5-star Google reviews, cars under $10,000", "phone": "+61 478 127 112", "wa": "https://wa.me/61478127112?text=Hello%21%20I%20found%20SydneyCars%20in%20Sydney%20%E2%80%94%20family-owned%20for%2020%2B%20years%20with%2090%2B%205-star%20Google%20reviews%2C%20specialist%20in%20used%20cars%20under%20%2410%2C000.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1042, "name": "Carlos Rodriguez Real Estate", "place": "Boca Raton / Delray Beach, FL, USA", "country": "USA", "status": "IMPROVE", "type": "Real estate agent — Florida investment + first-home specialist, bilingual English/Spanish", "phone": "+1 786 546 4968", "wa": "https://wa.me/17865464968?text=Hello%21%20I%20found%20Carlos%20Rodriguez%20Real%20Estate%20in%20Boca%20Raton%2C%20Florida%20%E2%80%94%20Florida%20investment%20and%20first-home%20specialist%2C%20bilingual%20English%E2%80%93Spanish.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1043, "name": "Wireless Warehouse", "place": "Windsor, ON, Canada", "country": "Canada", "status": "IMPROVE", "type": "Mobile / electronics — in the phone business since 2004, 2 stores, repairs + fleet sales", "phone": "+1 226 787 9727", "wa": "https://wa.me/12267879727?text=Hello%21%20I%20found%20Wireless%20Warehouse%20in%20Windsor%20%E2%80%94%20in%20the%20phone%20business%20since%202004%20with%20two%20stores%2C%20repairs%20and%20business%20device%20sales.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1044, "name": "Pakwan House", "place": "Houston, TX, USA", "country": "USA", "status": "IMPROVE", "type": "Restaurant (Pakistani / Indian, halal) — buy-1-get-1 biryani/karahi, $9.99 buffet, online carryout", "phone": "+1 832 330 8513", "wa": "https://wa.me/18323308513?text=Hello%21%20I%20found%20Pakwan%20House%20in%20Houston%20%E2%80%94%20halal%20Pakistani%20and%20Indian%20food%20with%20buy-1-get-1%20biryani%20and%20a%20%249.99%20buffet.%20Your%20website%20could%20take%20orders%20online%20with%20your%20full%20menu%2C%20photos%20and%20WhatsApp%20ordering%2C%20so%20more%20customers%20order%20directly%20from%20you.%20Restaurant%20websites%20with%20online%20ordering%20from%20Rs%2015%2C000%20%2F%20%2450%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Ffood-ordering-website-dun.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20upgrade%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1045, "name": "NANH Desi Kitchen", "place": "Manchester, UK", "country": "UK", "status": "IMPROVE", "type": "Restaurant / halal takeaway — Food Hygiene Rating 4, meal deals £5.45–£7.49", "phone": "+44 7438 209640", "wa": "https://wa.me/447438209640?text=Hello%21%20I%20found%20NANH%20Desi%20Kitchen%20in%20Manchester%20%E2%80%94%20halal%20takeaway%20with%20Food%20Hygiene%20Rating%204%20and%20meal%20deals%20from%20%C2%A35.45.%20Your%20website%20could%20take%20orders%20online%20with%20your%20full%20menu%2C%20photos%20and%20WhatsApp%20ordering%2C%20so%20more%20customers%20order%20directly%20from%20you.%20Restaurant%20websites%20with%20online%20ordering%20from%20Rs%2015%2C000%20%2F%20%2450%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Ffood-ordering-website-dun.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20upgrade%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1046, "name": "EatDesi (Karachi Indian Kitchen)", "place": "London / Milton Keynes, UK", "country": "UK", "status": "IMPROVE", "type": "Restaurant — Indian & Pakistani, biryani, butter chicken, open daily 10:00–23:30", "phone": "+44 7722 039866", "wa": "https://wa.me/447722039866?text=Hello%21%20I%20found%20EatDesi%20in%20London%20%E2%80%94%20Indian%20and%20Pakistani%20food%20%E2%80%94%20biryani%20and%20butter%20chicken%2C%20open%20daily%2010%3A00%E2%80%9323%3A30.%20Your%20website%20could%20take%20orders%20online%20with%20your%20full%20menu%2C%20photos%20and%20WhatsApp%20ordering%2C%20so%20more%20customers%20order%20directly%20from%20you.%20Restaurant%20websites%20with%20online%20ordering%20from%20Rs%2015%2C000%20%2F%20%2450%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Ffood-ordering-website-dun.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20upgrade%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1047, "name": "Blush N Curls Ladies Salon & Spa", "place": "Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Salon & spa — 3 Dubai branches, 100% chemical-free, organic & vegan, staff speak 6 languages", "phone": "+971 4 547 4333", "wa": "https://wa.me/97145474333?text=Hello%21%20I%20found%20Blush%20N%20Curls%20in%20Dubai%20%E2%80%94%20three%20Dubai%20branches%2C%20100%25%20chemical-free%20organic%20and%20vegan%20salon%20with%20staff%20speaking%20six%20languages.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1048, "name": "Sofra Turkish Cafe & Restaurant", "place": "Singapore", "country": "Singapore", "status": "IMPROVE", "type": "Turkish café — takeaway/self-pickup ONLY via WhatsApp, no online ordering on own site", "phone": "+65 8686 8966", "wa": "https://wa.me/6586868966?text=Hello%21%20I%20found%20Sofra%20Turkish%20Cafe%20in%20Singapore%20%E2%80%94%20Turkish%20caf%C3%A9%20where%20takeaway%20is%20only%20via%20WhatsApp%20%E2%80%94%20no%20online%20ordering%20on%20your%20own%20site%20yet.%20Your%20website%20could%20take%20orders%20online%20with%20your%20full%20menu%2C%20photos%20and%20WhatsApp%20ordering%2C%20so%20more%20customers%20order%20directly%20from%20you.%20Restaurant%20websites%20with%20online%20ordering%20from%20Rs%2015%2C000%20%2F%20%2450%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Ffood-ordering-website-dun.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20upgrade%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1049, "name": "Woodere Furniture", "place": "Birmingham, UK", "country": "UK", "status": "IMPROVE", "type": "Furniture — modern wardrobes, beds, mattresses and sofas; WhatsApp support", "phone": "+44 7425 439958", "wa": "https://wa.me/447425439958?text=Hello%21%20I%20found%20Woodere%20Furniture%20in%20Birmingham%20%E2%80%94%20modern%20wardrobes%2C%20beds%2C%20mattresses%20and%20sofas%20with%20WhatsApp%20support%20for%20orders.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1050, "name": "MTR Furniture", "place": "Birmingham, UK", "country": "UK", "status": "IMPROVE", "type": "Furniture — wardrobes/bedroom furniture delivered ready-assembled in their own vans", "phone": "+44 7301 612172", "wa": "https://wa.me/447301612172?text=Hello%21%20I%20found%20MTR%20Furniture%20in%20Birmingham%20%E2%80%94%20wardrobes%20and%20bedroom%20furniture%20delivered%20ready-assembled%20in%20your%20own%20vans.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1051, "name": "Lite Mobile", "place": "Singapore", "country": "Singapore", "status": "IMPROVE", "type": "Mobile phones — multiple outlets, repair + trade-in bookings via WhatsApp", "phone": "+65 8818 6844", "wa": "https://wa.me/6588186844?text=Hello%21%20I%20found%20Lite%20Mobile%20in%20Singapore%20%E2%80%94%20multiple%20outlets%20across%20Singapore%20with%20repair%20and%20trade-in%20bookings%20via%20WhatsApp.%20Your%20website%20could%20show%20it%20much%20better%2C%20with%20photos%2C%20prices%20and%20WhatsApp%20enquiries%2C%20so%20more%20customers%20message%20you%20directly.%20I%20build%20business%20websites%20from%20Rs%2010%2C000%20%2F%20%2435%20starting%20%E2%80%94%20here%27s%20a%20demo%20like%20yours%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20I%27m%20Zaib%2C%20Web%20Developer.%20Want%20me%20to%20redesign%20yours%3F", "round": "10 Dec 12:01"},
+{"id": 1052, "name": "Kamlesh Motwani", "place": "India (Facebook post)", "country": "India", "status": "CREATE", "type": "Buyer — freelance website developer needed, $500 project, 20% advance on hiring, min 1 yr experience", "phone": "+91 9826347467", "wa": "https://wa.me/919826347467?text=Hello%21%20I%20saw%20your%20post%20%E2%80%94%20you%20need%20a%20freelance%20website%20developer%20for%20a%20%24500%20project%20%2820%25%20advance%20on%20hiring%29.%20I%20build%20modern%2C%20fast%2C%20mobile-friendly%20websites%20%E2%80%94%20starting%20%2435%2C%20well%20within%20your%20budget.%20Demo%20of%20my%20work%3A%20https%3A//musa-webdev-website.vercel.app/%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 14:26"},
+{"id": 1053, "name": "Shahzada Saleem Ahmed", "place": "Pakistan (Facebook group 'I need a web developer/designer')", "country": "Pakistan", "status": "CREATE", "type": "Buyer — needs a website developer, WhatsApp number given in post", "phone": "+92 316 3977820", "wa": "https://wa.me/923163977820?text=Hello%21%20I%20saw%20your%20post%20%E2%80%94%20you%20need%20a%20website%20developer.%20I%20build%20modern%2C%20fast%2C%20mobile-friendly%20business%20websites%20from%20Rs%2010%2C000%20/%20~%2435%20starting%2C%20negotiable.%20Demo%20of%20my%20work%3A%20https%3A//musa-webdev-website.vercel.app/%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "10 Dec 14:26"},
+{"id": 1064, "name": "Dessant Gateway", "place": "West Springfield, MA, USA", "country": "USA", "status": "IMPROVE", "type": "Car dealer/exporter — buys cars at US auctions (Copart, IAAI, Manheim) and exports worldwide since 2014, 4,000+ vehicles exported", "phone": "+1 (413) 216-2131", "wa": "https://wa.me/14132162131?text=Hello%21%20I%20found%20Dessant%20Gateway%20%E2%80%94%20you%20help%20clients%20buy%20cars%20at%20US%20auctions%20%28Copart%2C%20IAAI%2C%20Manheim%29%20and%20export%20them%20worldwide.%20Your%20website%20could%20win%20more%20clients%20with%20faster%20live%20auction%20listings%2C%20clear%20pricing%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20business%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 08:12"},
+{"id": 1065, "name": "City Cars Houston TX", "place": "Houston, TX, USA", "country": "USA", "status": "IMPROVE", "type": "Car-dealer connector — connects buyers with licensed Houston dealers, trucks & SUVs, 476 vehicles listed, bad-credit / no-credit / ITIN buyers welcome", "phone": "+1 (281) 602-7044", "wa": "https://wa.me/12816027044?text=Hello%21%20I%20found%20City%20Cars%20Houston%20%E2%80%94%20you%20connect%20buyers%20with%20licensed%20Houston%20dealers%20on%20WhatsApp.%20Your%20website%20could%20bring%20in%20more%20buyers%20with%20live%20truck%20%26%20SUV%20listings%2C%20photos%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20car-dealer%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 08:12"},
+{"id": 1083, "name": "Perch on the Parade", "place": "1 Beach Parade, Worthing, BN11 2FG, UK", "country": "UK", "status": "IMPROVE", "type": "Beachfront café & pizzeria — all-day brunch, handmade pizzas, click & collect, table booking; new WhatsApp ordering launched, live Fri 11 Dec 2026", "phone": "+44 7765 604560", "wa": "https://wa.me/447765604560?text=Hello%21%20I%20found%20Perch%20on%20the%20Parade%20%E2%80%94%20beachfront%20brunch%20and%20handmade%20pizza%20on%20Worthing%20seafront%2C%20now%20with%20WhatsApp%20ordering.%20Your%20website%20could%20win%20more%20orders%20with%20faster%20click%20%26%20collect%20ordering%2C%20easy%20table%20booking%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20restaurant%20websites%20starting%20at%20just%20%2450%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Ffood-ordering-website-dun.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 13:28"},
+{"id": 1084, "name": "Minoa Restaurant", "place": "The City Pavilion, Collier Row Road, Romford RM5 2BH, UK", "country": "UK", "status": "IMPROVE", "type": "Luxury Pan-Asian restaurant — sushi, Thai curries, Chinese stir-fries, cocktails; books via OpenTable, phone or WhatsApp", "phone": "+44 20 8924 2222", "wa": "https://wa.me/442089242222?text=Hello%21%20I%20found%20Minoa%20Restaurant%20in%20Romford%20%E2%80%94%20luxury%20Pan-Asian%20dining%20with%20sushi%2C%20Thai%20curries%20and%20cocktails.%20Your%20website%20could%20win%20more%20bookings%20with%20faster%20online%20table%20booking%2C%20your%20full%20menu%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20restaurant%20websites%20starting%20at%20just%20%2450%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Ffood-ordering-website-dun.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 13:28"},
+{"id": 1085, "name": "Bombay2Goa", "place": "16 Headingley Lane, Headingley, Leeds LS6 2AS, UK", "country": "UK", "status": "IMPROVE", "type": "Indian restaurant — private dining up to 60, group bookings, catering across Leeds; books by phone/WhatsApp", "phone": "+44 7908 987530", "wa": "https://wa.me/447908987530?text=Hello%21%20I%20found%20Bombay2Goa%20in%20Headingley%2C%20Leeds%20%E2%80%94%20private%20dining%2C%20group%20bookings%20and%20catering.%20Your%20website%20could%20win%20more%20bookings%20with%20easy%20online%20private-dining%20enquiries%2C%20your%20menus%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20restaurant%20websites%20starting%20at%20just%20%2450%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Ffood-ordering-website-dun.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 13:28"},
+{"id": 1086, "name": "Marcio's Italian Restaurant", "place": "101 Castle Road, Bedford MK40 3QP, UK", "country": "UK", "status": "IMPROVE", "type": "Italian restaurant — trattoria, Christmas Day sittings, 4.8 on Google (184 reviews); books by phone/WhatsApp", "phone": "+44 7768 431715", "wa": "https://wa.me/447768431715?text=Hello%21%20I%20found%20Marcio%27s%20Italian%20Restaurant%20in%20Bedford%20%E2%80%94%20a%20trattoria%20with%20Christmas%20sittings%20and%204.8%20stars%20on%20Google.%20Your%20website%20could%20win%20more%20bookings%20with%20easy%20online%20table%20booking%2C%20your%20menus%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20restaurant%20websites%20starting%20at%20just%20%2450%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Ffood-ordering-website-dun.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 13:28"},
+{"id": 1087, "name": "Elmivo", "place": "71-75 Shelton Street, London WC2H 9JQ, UK", "country": "UK", "status": "IMPROVE", "type": "Online furniture shop — sliding-door wardrobes, sofas, recliners, bedroom/dining/garden furniture, delivered across mainland UK", "phone": "+44 7424 001829", "wa": "https://wa.me/447424001829?text=Hello%21%20I%20found%20Elmivo%20%E2%80%94%20your%20UK%20online%20furniture%20shop%20with%20wardrobes%2C%20sofas%20and%20recliners%20delivered%20across%20the%20UK.%20Your%20website%20could%20sell%20more%20with%20faster%20product%20pages%2C%20clear%20prices%20and%20a%20WhatsApp%20button%20on%20every%20item.%20I%20build%20fast%2C%20mobile-friendly%20online%20stores%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 13:28"},
+{"id": 1088, "name": "Aurora Home Luxury", "place": "34-38 Guildhall Road, Northampton NN1 1EW, UK", "country": "UK", "status": "IMPROVE", "type": "Luxury home products store — hot tubs, Chronos Cube, home products", "phone": "+44 330 221 4313", "wa": "https://wa.me/443302214313?text=Hello%21%20I%20found%20Aurora%20Home%20Luxury%20%E2%80%94%20luxury%20home%20products%20and%20hot%20tubs%20in%20Northampton.%20Your%20website%20could%20sell%20more%20with%20faster%20product%20pages%2C%20clear%20prices%20and%20a%20WhatsApp%20button%20on%20every%20product.%20I%20build%20fast%2C%20mobile-friendly%20online%20stores%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 13:28"},
+{"id": 1089, "name": "Arcane Motors", "place": "Hawthorne Hill Service Station, Ascot Road, Bray, Maidenhead SL6 3SY, UK", "country": "UK", "status": "CREATE", "type": "Used-car dealer — AA-approved, 12 months' AA breakdown cover, part exchange welcome", "phone": "+44 7741 566494", "wa": "https://wa.me/447741566494?text=Hello%21%20I%20found%20Arcane%20Motors%20in%20Bray%20%E2%80%94%20AA-approved%20used%20cars%20with%2012%20months%27%20AA%20breakdown%20cover%20and%20part%20exchange%20welcome.%20Your%20cars%20are%20listed%20on%20marketplaces%2C%20but%20a%20website%20of%20your%20own%20could%20win%20more%20buyers%20with%20your%20full%20stock%2C%20finance%20options%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 19:26"},
+{"id": 1090, "name": "Automotive Addiction", "place": "Plot 8 Tweedale North, Telford TF7 4JT, UK", "country": "UK", "status": "IMPROVE", "type": "Car dealer — hassle-free car buying/selling, valuations, collection at your convenience", "phone": "+44 7874 856870", "wa": "https://wa.me/447874856870?text=Hello%21%20I%20found%20Automotive%20Addiction%20in%20Telford%20%E2%80%94%20hassle-free%20car%20buying%20and%20selling%20with%20valuations%20and%20collection%20at%20your%20convenience.%20Your%20website%20could%20win%20more%20sellers%20and%20buyers%20with%20easy%20online%20valuations%2C%20your%20full%20stock%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 19:26"},
+{"id": 1091, "name": "GraceCarz", "place": "Salford, Manchester, UK (nationwide delivery)", "country": "UK", "status": "IMPROVE", "type": "Car sourcing & used-car sales — any car to your exact spec, fully inspected, reserve from £100, nationwide delivery", "phone": "+44 7796 427772", "wa": "https://wa.me/447796427772?text=Hello%21%20I%20found%20GraceCarz%20in%20Salford%20%E2%80%94%20sourcing%20any%20car%20to%20your%20exact%20spec%2C%20fully%20inspected%20and%20delivered%20nationwide%2C%20reserve%20from%20just%20%C2%A3100.%20Your%20website%20could%20win%20more%20buyers%20with%20faster%20stock%20pages%2C%20clear%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 19:26"},
+{"id": 1092, "name": "Coldwell Banker Swap", "place": "Rawdat Al Wasl Building, Sheikh Zayed Rd, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Real-estate brokerage — residential sales, leasing, property management; part of global Coldwell Banker network", "phone": "+971 55 676 7845", "wa": "https://wa.me/971556767845?text=Hello%21%20I%20found%20Coldwell%20Banker%20Swap%20in%20Dubai%20%E2%80%94%20homes%20across%20JVT%2C%20Business%20Bay%20and%20more%2C%20part%20of%20the%20global%20Coldwell%20Banker%20network.%20Your%20website%20could%20win%20more%20buyers%20with%20faster%20property%20pages%2C%20clear%20prices%20and%20a%20WhatsApp%20button%20on%20every%20listing.%20I%20build%20fast%2C%20mobile-friendly%20property%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 19:26"},
+{"id": 1093, "name": "DDA Real Estate", "place": "Sheikh Zayed Road 990, Arenco Tower, Office 004, Al Safa 2, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Real-estate brokerage — operating since 2007, 3000+ employees, 6 countries; Dubai Marina & Business Bay luxury homes", "phone": "+971 56 412 6578", "wa": "https://wa.me/971564126578?text=Hello%21%20I%20found%20DDA%20Real%20Estate%20in%20Dubai%20%E2%80%94%20in%20real%20estate%20since%202007%2C%203000%2B%20people%20across%206%20countries%2C%20luxury%20homes%20in%20Dubai%20Marina%20and%20Business%20Bay.%20Your%20website%20could%20win%20more%20buyers%20with%20faster%20listings%2C%20area%20guides%20and%20a%20WhatsApp%20button%20on%20every%20property.%20I%20build%20fast%2C%20mobile-friendly%20property%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 19:26"},
+{"id": 1094, "name": "Chiniot Furniture Bazar", "place": "Chiniot, Punjab, Pakistan (ships to UK & USA buyers)", "country": "Pakistan", "status": "IMPROVE", "type": "Hand-carved Chinioti furniture marketplace — 60 showrooms, made-to-order, overseas orders via WhatsApp", "phone": "+92 345 0111561", "wa": "https://wa.me/923450111561?text=Assalam-o-Alaikum%21%20I%20found%20Chiniot%20Furniture%20Bazar%20%E2%80%94%2060%20showrooms%20of%20hand-carved%20Chinioti%20furniture%2C%20shipped%20to%20UK%20and%20USA%20buyers%20on%20WhatsApp.%20Your%20website%20could%20win%20more%20overseas%20orders%20with%20faster%20showroom%20pages%2C%20clear%20prices%20and%20a%20WhatsApp%20button%20on%20every%20piece.%20I%20build%20fast%2C%20mobile-friendly%20online%20stores%20starting%20at%20just%20Rs%2010%2C000%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "11 Dec 19:26"},
+{"id": 1095, "name": "Doctor Phone", "place": "28 Vega St, Manchester, UK", "country": "UK", "status": "CREATE", "type": "Mobile phone accessories wholesaler & distributor, bulk orders via WhatsApp, 1-year warranty", "phone": "+44 7459 261672", "wa": "https://wa.me/447459261672?text=Hello%21%20I%20found%20Doctor%20Phone%20in%20Manchester%20%E2%80%94%20wholesalers%20of%20mobile%20phone%20accessories%20with%20a%20WhatsApp%20line%20for%20bulk%20orders.%20Your%20website%20is%20a%20login-only%20portal%2C%20so%20new%20buyers%20cannot%20see%20your%20products%20or%20prices.%20A%20proper%20public%20website%20could%20win%20more%20wholesale%20and%20retail%20buyers%20with%20your%20full%20catalogue%2C%20prices%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1096, "name": "Phono Vape", "place": "102b Wilmslow Rd, Manchester, UK", "country": "UK", "status": "CREATE", "type": "Mobile phone shop, mobile sales & services, Samsung and Apple unlocking", "phone": "+44 7448 896422", "wa": "https://wa.me/447448896422?text=Hello%21%20I%20found%20Phono%20Vape%20on%20Wilmslow%20Road%2C%20Manchester%20%E2%80%94%20mobile%20sales%20and%20services%20including%20Samsung%20and%20Apple%20unlocking.%20You%20have%20no%20website%2C%20so%20buyers%20searching%20online%20cannot%20see%20your%20phones%20or%20services.%20A%20website%20of%20your%20own%20could%20win%20more%20customers%20with%20your%20full%20range%2C%20prices%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1097, "name": "ASN Mobile Service", "place": "23C Wilmslow Rd, Manchester, UK", "country": "UK", "status": "CREATE", "type": "Mobile phone shop & telecom service, repairs and mobile services", "phone": "+44 7999 915995", "wa": "https://wa.me/447999915995?text=Hello%21%20I%20found%20ASN%20Mobile%20Service%20on%20Wilmslow%20Road%2C%20Manchester%20%E2%80%94%20mobile%20phone%20repairs%20and%20services.%20You%20have%20no%20website%2C%20so%20customers%20searching%20online%20cannot%20find%20your%20services%20or%20prices.%20A%20website%20of%20your%20own%20could%20win%20more%20customers%20with%20your%20services%2C%20prices%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1098, "name": "City Mobile", "place": "74 Mosley St, Manchester, UK", "country": "UK", "status": "CREATE", "type": "Mobile phone shop, phones and souvenirs, city-centre Manchester", "phone": "+44 7495 964005", "wa": "https://wa.me/447495964005?text=Hello%21%20I%20found%20City%20Mobile%20on%20Mosley%20Street%2C%20Manchester%20%E2%80%94%20a%20city-centre%20phone%20shop.%20You%20have%20no%20website%2C%20so%20shoppers%20searching%20online%20cannot%20see%20your%20phones%20or%20deals.%20A%20website%20of%20your%20own%20could%20win%20more%20customers%20with%20your%20full%20range%2C%20prices%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1099, "name": "Wilmslow Mobile Repair and Vape Store", "place": "41 Wilmslow Rd, Manchester, UK", "country": "UK", "status": "CREATE", "type": "Mobile phone repair & vape store, repairs, new & used mobiles", "phone": "+44 7779 259081", "wa": "https://wa.me/447779259081?text=Hello%21%20I%20found%20Wilmslow%20Mobile%20Repair%20on%20Wilmslow%20Road%2C%20Manchester%20%E2%80%94%20phone%20repairs%20and%20new%20%26%20used%20mobiles.%20Your%20website%20is%20only%20a%20private%20placeholder%20page%2C%20so%20customers%20cannot%20see%20your%20repairs%20or%20stock.%20A%20proper%20public%20website%20could%20win%20more%20customers%20with%20your%20repair%20prices%2C%20phones%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1100, "name": "naMMos Style", "place": "Al Albaany St, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Custom luxury furniture brand, bespoke furniture, carpets & curtains for villas & hotels; WhatsApp orders", "phone": "+971 56 627 0578", "wa": "https://wa.me/971566270578?text=Hello%21%20I%20found%20naMMos%20Style%20in%20Dubai%20%E2%80%94%20custom-made%20luxury%20furniture%20for%20villas%20and%20hotels%2C%20with%20orders%20on%20WhatsApp.%20Your%20website%20could%20win%20more%20high-end%20clients%20with%20faster%20project%20galleries%2C%20clear%20services%20and%20a%20WhatsApp%20button%20on%20every%20piece.%20I%20build%20fast%2C%20mobile-friendly%20furniture%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1101, "name": "Comfort Nest Furniture Trading L.L.C", "place": "Street 45B Sheikh Rashid Road, Al Karama, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Premium home interiors, custom furniture, TV walls, bedrooms, complete renovation; founded 2024", "phone": "+971 50 571 1909", "wa": "https://wa.me/971505711909?text=Hello%21%20I%20found%20Comfort%20Nest%20Furniture%20in%20Dubai%20%E2%80%94%20premium%20home%20interiors%2C%20custom%20furniture%2C%20TV%20walls%20and%20bedrooms.%20Your%20website%20could%20win%20more%20clients%20with%20faster%20collections%2C%20clear%20prices%20and%20a%20WhatsApp%20button%20on%20every%20piece.%20I%20build%20fast%2C%20mobile-friendly%20furniture%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1102, "name": "Home Sleep Home Furniture LLC", "place": "Shop 9, Star of Karama Building, Karama, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Custom furniture store, bedroom, living & dining collections, mattresses, curtains, media walls; WhatsApp orders", "phone": "+971 55 250 1018", "wa": "https://wa.me/971552501018?text=Hello%21%20I%20found%20Home%20Sleep%20Home%20Furniture%20in%20Karama%2C%20Dubai%20%E2%80%94%20custom%20furniture%2C%20mattresses%20and%20media%20walls%20with%20orders%20on%20WhatsApp.%20Your%20website%20is%20still%20in%20preview%20mode%2C%20so%20buyers%20cannot%20shop%20online%20yet.%20A%20finished%20online%20store%20could%20win%20more%20orders%20with%20your%20full%20collections%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20piece.%20I%20build%20fast%2C%20mobile-friendly%20furniture%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1103, "name": "Assembly Vintage", "place": "Warehouse 9, 24A St, Al Quoz, Dubai, UAE", "country": "UAE", "status": "IMPROVE", "type": "Vintage furniture & collectible design concept store, curated pieces from auctions & collectors worldwide, GCC platform", "phone": "+971 54 340 4142", "wa": "https://wa.me/971543404142?text=Hello%21%20I%20found%20Assembly%20Vintage%20in%20Al%20Quoz%2C%20Dubai%20%E2%80%94%20vintage%20furniture%20and%20rare%20collectibles%2C%20each%20piece%20one%20of%20a%20kind.%20Your%20website%20could%20win%20more%20collectors%20with%20faster%20listings%2C%20the%20story%20behind%20every%20piece%20and%20a%20WhatsApp%20button%20on%20each%20item.%20I%20build%20fast%2C%20mobile-friendly%20store%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1104, "name": "CarVal Australia (Pinnacle Auto Group)", "place": "582 Little Collins St, Melbourne, VIC, Australia", "country": "Australia", "status": "IMPROVE", "type": "Licensed car buyer, same-day cash offers, we come to you, all makes & models, fast settlement", "phone": "+61 494 652 043", "wa": "https://wa.me/61494652043?text=Hello%21%20I%20found%20CarVal%20Australia%20in%20Melbourne%20%E2%80%94%20licensed%20car%20buyers%20with%20same-day%20cash%20offers%2C%20paperwork%20handled%20and%20fast%20settlement.%20Your%20website%20could%20win%20more%20sellers%20with%20a%20faster%20valuation%20form%2C%20clearer%20offers%20and%20a%20WhatsApp%20button.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1105, "name": "Primeshine Automotive", "place": "Elizabeth St, Melbourne, VIC, Australia", "country": "Australia", "status": "CREATE", "type": "Car dealership, used cars, Melbourne CBD", "phone": "+61 416 290 846", "wa": "https://wa.me/61416290846?text=Hello%21%20I%20found%20Primeshine%20Automotive%20in%20Melbourne%20%E2%80%94%20a%20car%20dealership%20in%20the%20city%20centre.%20You%20have%20no%20website%2C%20so%20buyers%20searching%20online%20cannot%20see%20your%20stock%20or%20prices.%20A%20website%20of%20your%20own%20could%20win%20more%20buyers%20with%20your%20full%20stock%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1106, "name": "Bandana Certified Motors", "place": "5701 Harrisburg Blvd, Houston, TX, USA", "country": "USA", "status": "IMPROVE", "type": "Used-car dealer, quality cars at affordable prices, trade-ins welcome, financing available, free history reports", "phone": "+1 713 330 5042", "wa": "https://wa.me/17133305042?text=Hello%21%20I%20found%20Bandana%20Certified%20Motors%20in%20Houston%20%E2%80%94%20quality%20used%20cars%20at%20affordable%20prices%2C%20with%20trade-ins%20and%20financing.%20Your%20website%20is%20a%20basic%20template%20page%2C%20so%20buyers%20cannot%20browse%20your%20stock%20properly.%20A%20modern%20website%20could%20win%20more%20buyers%20with%20your%20full%20stock%2C%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1107, "name": "Jorge's Cars & Trucks", "place": "6418 Harrisburg Blvd, Houston, TX, USA", "country": "USA", "status": "CREATE", "type": "Used-car dealer, cars & trucks, Houston", "phone": "+1 713 921 8123", "wa": "https://wa.me/17139218123?text=Hello%21%20I%20found%20Jorge%27s%20Cars%20%26%20Trucks%20in%20Houston%20%E2%80%94%20used%20cars%20and%20trucks.%20You%20have%20no%20website%2C%20so%20buyers%20searching%20online%20cannot%20see%20your%20stock%20or%20prices.%20A%20website%20of%20your%20own%20could%20win%20more%20buyers%20with%20your%20full%20stock%2C%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20vehicle.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1108, "name": "MyAutoConnectionUSA (ACC)", "place": "1919 Lubbock St, Houston, TX, USA", "country": "USA", "status": "IMPROVE", "type": "High-end car dealer, one-owner Carfax-certified vehicles incl. Ferrari, trade-ins, financing, shipping", "phone": "+1 713 520 7227", "wa": "https://wa.me/17135207227?text=Hello%21%20I%20found%20MyAutoConnectionUSA%20in%20Houston%20%E2%80%94%20high-quality%20one-owner%20Carfax-certified%20cars%2C%20including%20Ferraris%2C%20with%20trade-ins%20and%20financing.%20Your%20website%20could%20win%20more%20buyers%20with%20faster%20stock%20pages%2C%20clearer%20prices%20and%20a%20WhatsApp%20button%20on%20every%20car.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1109, "name": "Tucan Auto Sales", "place": "1215 Lockwood Dr, Houston, TX, USA", "country": "USA", "status": "CREATE", "type": "Used-car dealer, cars, trucks & SUVs, flexible financing, open 7 days", "phone": "+1 832 661 7368", "wa": "https://wa.me/18326617368?text=Hello%21%20I%20found%20Tucan%20Auto%20Sales%20in%20Houston%20%E2%80%94%20used%20cars%2C%20trucks%20and%20SUVs%20with%20flexible%20financing%2C%20open%207%20days.%20You%20have%20no%20website%20of%20your%20own%2C%20so%20buyers%20searching%20online%20cannot%20see%20your%20stock%20or%20prices.%20A%20website%20could%20win%20more%20buyers%20with%20your%20full%20stock%2C%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20vehicle.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1110, "name": "R & S Auto Sales", "place": "5601 Harrisburg Blvd, Houston, TX, USA", "country": "USA", "status": "CREATE", "type": "Used-car dealer, cars & trucks, Houston", "phone": "+1 713 923 5861", "wa": "https://wa.me/17139235861?text=Hello%21%20I%20found%20R%20%26%20S%20Auto%20Sales%20in%20Houston%20%E2%80%94%20used%20cars%20and%20trucks.%20You%20have%20no%20website%2C%20so%20buyers%20searching%20online%20cannot%20see%20your%20stock%20or%20prices.%20A%20website%20of%20your%20own%20could%20win%20more%20buyers%20with%20your%20full%20stock%2C%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20vehicle.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"},
+{"id": 1111, "name": "Frank's Cars", "place": "6407 Franklin View Dr, Houston, TX, USA", "country": "USA", "status": "CREATE", "type": "Used-car dealer, cars, Houston", "phone": "+1 337 488 0367", "wa": "https://wa.me/13374880367?text=Hello%21%20I%20found%20Frank%27s%20Cars%20in%20Houston%20%E2%80%94%20used%20cars.%20You%20have%20no%20website%2C%20so%20buyers%20searching%20online%20cannot%20see%20your%20stock%20or%20prices.%20A%20website%20of%20your%20own%20could%20win%20more%20buyers%20with%20your%20full%20stock%2C%20photos%2C%20prices%20and%20a%20WhatsApp%20button%20on%20every%20vehicle.%20I%20build%20fast%2C%20mobile-friendly%20dealer%20websites%20starting%20at%20just%20%2435%20%E2%80%94%20demo%20of%20my%20work%3A%20https%3A%2F%2Fmusa-webdev-website.vercel.app%2F%20%E2%80%94%20Zaib%2C%20Web%20Developer%2C%20WhatsApp%20%2B92%20343%208220191", "round": "12 Dec 01:26"}];
+var NEW_LEADS = [{"number":"#983","channel":"threads","name":"Web Systems Uganda","handle":"@websystemsuganda","profile_url":"https://www.threads.com/@websystemsuganda","business_type":"Professional e-commerce website for their business","place":"Uganda","country":"Uganda","budget":"$2,400","post_date":"9 Dec 2026, 18:53 UTC (23:53 PKT)","post_link":"https://www.threads.com/@websystemsuganda/post/DgvRKS6kcWP","pitch":"Hello! I saw your post looking for a developer to build a professional e-commerce website for your business — budget $2,400. I build fast, mobile-friendly online stores with products, secure checkout and easy order management, starting from ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ - Zaib, Web Developer, WhatsApp +92 343 8220191","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#984","channel":"threads","name":"Tyro","handle":"@tyroblacklist_","profile_url":"https://www.threads.com/@tyroblacklist_","business_type":"Hiring a freelance website developer (human, not AI)","place":null,"country":"Malaysia","budget":"RM5,000–10,000","post_date":"9 Dec 2026, 03:14 UTC (08:14 PKT)","post_link":"https://www.threads.com/@tyroblacklist_/post/DgtlqxgmOJT","pitch":"Hello! I saw your post asking about hiring a freelance website developer on a RM5,000–10,000 budget. I build fast, mobile-friendly business websites from ~$35 (starting price, negotiable) — well within your budget — with clean design and easy contact for your customers. Demo of my work: https://musa-webdev-website.vercel.app/ - Zaib, Web Developer, WhatsApp +92 343 8220191","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1054","channel":"threads","name":"Dimsumgo","handle":"@dimsumgo_my","profile_url":"https://www.threads.com/@dimsumgo_my","business_type":"Dim sum restaurant/brand — online ordering website","place":"Sentul Point, Kuala Lumpur","country":"Malaysia","budget":null,"post_date":"Thu 10 Dec 2026, 11:24 PKT","post_link":"https://www.threads.com/@dimsumgo_my/post/DgwgQ9nknm3","pitch":"Hi! I saw your post — you need a developer for an online ordering website for Dimsumgo. I build restaurant ordering websites with menu, cart and WhatsApp orders — starting ~$50 (Rs 15,000), negotiable. Demo of my work: https://food-ordering-website-dun.vercel.app/ — Zaib, Web Developer, WhatsApp +92 343 8220191","demo":"https://food-ordering-website-dun.vercel.app/"},{"number":"#1055","channel":"threads","name":"hi.user131436","handle":"@hi.user131436","profile_url":"https://www.threads.com/@hi.user131436","business_type":"Website revamp (digital agency)","place":"Indonesia","country":"Indonesia","budget":"~IDR 5 million (~$300)","post_date":"Thu 10 Dec 2026, 09:32 PKT","post_link":"https://www.threads.com/@hi.user131436/post/DgwTdlaI8Dh","pitch":"Hi! I saw your post — you need a website revamp, budget around IDR 5 million. I redesign modern, fast, mobile-friendly websites — starting ~$35. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer, WhatsApp +92 343 8220191","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1056","channel":"threads","name":"Aslo","handle":"@im_aslo","profile_url":"https://www.threads.com/@im_aslo","business_type":"Website development (urgent, no details)","place":null,"country":null,"budget":null,"post_date":"Thu 10 Dec 2026, 09:51 PKT","post_link":"https://www.threads.com/@im_aslo/post/DgwVjAWoFWb","pitch":"Hi! I saw your post — you urgently need a website developer. I build modern, fast, mobile-friendly websites — starting ~$35, quick delivery. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer, WhatsApp +92 343 8220191","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1057","channel":"threads","name":"Z","handle":"@stoicafterhours","profile_url":"https://www.threads.com/@stoicafterhours","business_type":"Shopify dropshipping website with good UI","place":null,"country":null,"budget":"max $4,000 USD","post_date":"Thu 10 Dec 2026, 15:21 PKT","post_link":"https://www.threads.com/@stoicafterhours/post/Dgw7XCGEiCA","pitch":"Hi! I saw your post — you need a Shopify developer for a dropshipping website with great UI, budget up to $4,000. I build fast, modern online stores — starting ~$35, well within your budget. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer, WhatsApp +92 343 8220191","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1058","channel":"threads","name":"Shivonix","handle":"@ai.by.jyoti","profile_url":"https://www.threads.com/@ai.by.jyoti","business_type":"Online lecture marketplace (FacultyDekho — CA/CS/CMA/CFA courses, faculty profiles, lecture listings, search and filters)","place":"India","country":"India","budget":null,"post_date":"Thu 10 Dec 2026, 12:17 PKT","post_link":"https://www.threads.com/@ai.by.jyoti/post/DgwmSyjCabk","pitch":"Hi! I saw your post — you need a freelance full-stack developer for the FacultyDekho lecture marketplace (CA/CS/CMA/CFA courses, faculty profiles, search & filters). I build modern, fast, mobile-friendly websites and web apps — starting ~$35. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer, WhatsApp +92 343 8220191","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1059","channel":"threads","name":"Neel","handle":"@neelofficial20","profile_url":"https://www.threads.com/@neelofficial20","business_type":"Professional business website (business type not stated in post; Facebook cross-post mentions a paintings business)","place":null,"country":null,"budget":null,"post_date":"10 Dec 2026 13:52 UTC (18:52 PKT)","post_link":"https://www.threads.com/@neelofficial20/post/DgxTerkFWsz","pitch":"Hi Neel! I saw your post looking for a reliable web developer for a professional business website. I build fast, mobile-friendly business websites starting at just $35 — here's a live sample: https://musa-webdev-website.vercel.app/ — can you share your business type and how many pages you need? I'll send a quote right away. — Musa WebDev","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1060","channel":"threads","name":"Egi","handle":"@eghrsn","profile_url":"https://www.threads.com/@eghrsn","business_type":"Interactive custom-coded static website (no WordPress), ongoing maintenance included","place":null,"country":"Indonesia (likely — commenters mostly Indonesian)","budget":"open to proposals","post_date":"10 Dec 2026 09:28 UTC (14:28 PKT)","post_link":"https://www.threads.com/@eghrsn/post/Dgw1Ud0kvLP","pitch":"Hi Egi! I saw you're looking for a custom-coded interactive website (no WordPress) — that's exactly what I build: hand-coded HTML/CSS/JavaScript + PHP, fast and fully custom. Starting at just $35, with ongoing maintenance available. Sample of my work: https://musa-webdev-website.vercel.app/ — please DM me your project details and I'll send a quote. — Musa WebDev","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1061","channel":"threads","name":"hasoemaooy","handle":"@hasoemaooy","profile_url":"https://www.threads.com/@hasoemaooy","business_type":"Website build (no scope stated; US-targeted per US flag emoji)","place":null,"country":null,"budget":"$1,000","post_date":"10 Dec 2026 15:03 UTC (20:03 PKT)","post_link":"https://www.threads.com/@hasoemaooy/post/DgxbkhkiOPx","pitch":"Hi! I saw your post — you need a website built with a $1,000 budget. I build professional, mobile-friendly websites for much less than that, starting at just $35, delivered fast. Here's my live sample: https://musa-webdev-website.vercel.app/ — DM me what kind of website you need and I'll send you a quote today. — Musa WebDev","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1062","channel":"facebook","name":"Manisha Yadav","handle":null,"profile_url":null,"business_type":"Website replica/clone — replicate an existing ordinary website","place":null,"country":null,"budget":"$60–$100","post_date":"10 Dec 2026 10:46 UTC (15:46 PKT)","post_link":"https://www.facebook.com/groups/wordpressai/permalink/2176964382905000/","pitch":"Hi Manisha! I saw your post — you need a website developer to replicate an existing website, budget $60–$100. I build fast, mobile-friendly websites starting at just Rs 10,000 / ~$35, well within your budget. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1063","channel":"facebook","name":"Zain Ali","handle":null,"profile_url":null,"business_type":"Custom website design (e-commerce NOT wanted; or buy an existing website)","place":null,"country":null,"budget":null,"post_date":"10 Dec 2026 14:30 UTC (19:30 PKT)","post_link":"https://www.facebook.com/groups/1118976119088721/permalink/1940762553576736/","pitch":"Hi Zain! I saw your post — you need a custom-designed website for your project (no e-commerce). I build fast, mobile-friendly custom websites starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},
+{"number":"#1066","channel":"threads","name":"karean.06563","handle":"@karean.06563","profile_url":"https://www.threads.com/@karean.06563","business_type":"Dental clinic website (paid commission, delivery in 10 days; healthcare/professional-services examples requested)","place":null,"country":null,"budget":"$450–$1,000","post_date":"11 Dec 2026 00:14 UTC (05:14 PKT)","post_link":"https://www.threads.com/@karean.06563/post/DgyaqMCiHXP","pitch":"Hi! I saw your post — you need a website for a dental clinic, budget $450–$1,000, in 10 days. I build fast, mobile-friendly clinic websites starting at just $35, well within your budget, delivered fast. Sample of my work: https://musa-webdev-website.vercel.app/ — DM me your clinic name and what pages you need and I'll send a quote today. — Musa WebDev","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1067","channel":"threads","name":"Chris Mitchell","handle":"@chrismitchell77783","profile_url":"https://www.threads.com/@chrismitchell77783","business_type":"Website development (urgent, no details)","place":null,"country":null,"budget":"$2,000","post_date":"10 Dec 2026 22:18 UTC (03:18 PKT)","post_link":"https://www.threads.com/@chrismitchell77783/post/DgyNX9hDaCQ","pitch":"Hi Chris! I saw your urgent post — you need a website developer with a $2,000 budget. I build professional, mobile-friendly websites for much less than that, starting at just $35, delivered fast. Here's my live sample: https://musa-webdev-website.vercel.app/ — DM me what kind of website you need and I'll send you a quote right away. — Musa WebDev","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1068","channel":"facebook","name":"Kazeem Lekan","handle":null,"profile_url":null,"business_type":"Wix website design","place":null,"country":null,"budget":"$400","post_date":"10 Dec 2026 14:06 UTC (19:06 PKT)","post_link":"https://www.facebook.com/groups/859641282438873/permalink/1763939418675717/","pitch":"Hi Kazeem! I saw your post — you need a professional Wix website designer, budget $400. I build fast, mobile-friendly websites starting at just Rs 10,000 / ~$35 — a custom-coded site for much less than your budget, or a Wix build if you prefer. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1069","channel":"threads","name":"Shivam Kumar","handle":"@sigmagamerz_01","profile_url":"https://www.threads.com/@sigmagamerz_01","business_type":"Premium corporate website (Home, About, Services, Portfolio, Contact, WhatsApp integration, SEO, admin panel)","place":"India","country":"India","budget":null,"post_date":"21 Nov 2026, 22:10:34","post_link":"https://www.threads.com/@sigmagamerz_01/post/DgCIVD5koZF","pitch":"Hi Shivam! I saw your post — you need a professional website developer for a premium corporate website with WhatsApp integration, SEO and an admin panel. I build fast, mobile-friendly business websites starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1070","channel":"threads","name":"Rajwansh","handle":"@rajwansh_editz","profile_url":"https://www.threads.com/@rajwansh_editz","business_type":"Business website (no details in post)","place":null,"country":null,"budget":null,"post_date":"24 Nov 2026, 00:42:32","post_link":"https://www.threads.com/@rajwansh_editz/post/DgHjTyqj5Hd","pitch":"Hi Rajwansh! I saw your post — you need a web developer to build a website for your business. I build fast, mobile-friendly business websites starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1071","channel":"threads","name":"RushMyAds","handle":"@rushmyads","profile_url":"https://www.threads.com/@rushmyads","business_type":"Website redesign/rebuild (freelance)","place":null,"country":null,"budget":"25k (currency not stated)","post_date":"2026-11-30","post_link":"https://www.threads.com/@rushmyads/post/DgXJdwGE3Uy","pitch":"Hi! I saw your post — you need a web developer to redesign/rebuild your website. I redesign fast, mobile-friendly websites starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1072","channel":"threads","name":"Johan Gozlan","handle":"@johangozlan","profile_url":"https://www.threads.com/@johangozlan","business_type":"Website design for a growing business — improve existing website, add functionality","place":null,"country":null,"budget":"open for proposals","post_date":"2026-12-01","post_link":"https://www.threads.com/@johangozlan/post/DgZkI2kmFUW","pitch":"Hi Johan! I saw your post — you need a website designer for your growing business, to improve your existing website and add functionality. I build and improve fast, mobile-friendly business websites starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1073","channel":"instagram","name":"dylAn","handle":"@itndylan","profile_url":"https://www.instagram.com/itndylan/","business_type":"Graphic designer + website developer wanted","place":"New York City / Los Angeles (preferred)","country":"USA","budget":null,"post_date":"2026-12-01","post_link":"https://www.threads.com/@itndylan/post/DgZU6uWm_-y","pitch":"Hi dylAn! I saw your post — you need a graphic designer and website developer, NYC / Los Angeles preferred. I build fast, mobile-friendly websites starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1074","channel":"threads","name":"Top Freelancer","handle":"@atifstudiofficial","profile_url":"https://www.threads.com/@atifstudiofficial","business_type":"Website development (no project details in post)","place":null,"country":null,"budget":null,"post_date":"2026-12-05","post_link":"https://www.threads.com/@atifstudiofficial/post/DglFK_SCAGi","pitch":"Hi! I saw your post — you need a website developer. I build fast, mobile-friendly business websites starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1075","channel":"threads","name":"ABDULSAMI","handle":"@the.abdulsami","profile_url":"https://www.threads.com/@the.abdulsami","business_type":"Website development (drop demo and experience, apply via their website)","place":null,"country":null,"budget":null,"post_date":"2026-12-08","post_link":"https://www.threads.com/@the.abdulsami/post/DgsiOdqiBLL","pitch":"Hi! I saw your post — you need a website developer. I build fast, mobile-friendly business websites starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1076","channel":"facebook","name":"Favour Chukwuyem","handle":null,"profile_url":null,"business_type":"Skincare WooCommerce store (WordPress, luxury UI, Paystack/Flutterwave payment)","place":"Nigeria","country":"Nigeria","budget":null,"post_date":"Wed 9 Dec 2026, 09:41 UTC (14:41 PKT)","post_link":"https://www.facebook.com/groups/website.designer.developer/permalink/2956907061375391/","pitch":"Hi Favour! I saw your post — you need a WordPress/WooCommerce developer for an immediate skincare website with a luxury UI and Paystack/Flutterwave payments. I build fast, mobile-friendly online stores starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1077","channel":"facebook","name":"Gul Rehman","handle":null,"profile_url":null,"business_type":"Website development using AI tools (urgent)","place":null,"country":null,"budget":"~$670","post_date":"9 Dec 2026 13:31 UTC (18:31 PKT)","post_link":"https://www.facebook.com/groups/671788822575338/permalink/1108620755558807/","pitch":"Hi Gul! I saw your post — you urgently need someone to develop a website using AI tools, budget around $670. I build fast, mobile-friendly websites starting at just Rs 10,000 / ~$35, well within your budget. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1078","channel":"facebook","name":"Ismat Shehzad","handle":null,"profile_url":null,"business_type":"WordPress maintenance — reliable experienced WordPress developer (Elementor) for existing business website maintenance/updates/improvements","place":"Hamilton, New Jersey","country":"USA","budget":null,"post_date":"Wed 9 Dec 2026, 21:29 UTC (Thu 02:29 PKT)","post_link":"https://www.facebook.com/groups/870774655696384/permalink/1154809157292931/","pitch":"Hi Ismat! I saw your post — you need a reliable, experienced WordPress developer for maintenance and improvements on your existing business website. I build and maintain fast, mobile-friendly business websites starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1079","channel":"facebook","name":"Chris Hayfur","handle":null,"profile_url":null,"business_type":"Simple website (text, structure and layout already prepared)","place":null,"country":null,"budget":"small payment + detailed testimonial + portfolio showcase (low budget)","post_date":"9 Dec 2026 21:39 UTC (02:39 PKT)","post_link":"https://www.facebook.com/groups/2327375611076477/permalink/2580474215766614/","pitch":"Hi Chris! I saw your post — you need a student/hobbyist/early-career builder for a simple website, with text, structure and layout already prepared. I build fast, mobile-friendly websites starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1080","channel":"facebook","name":"Anju Sanga","handle":null,"profile_url":null,"business_type":"Professional website developer for a business (wants portfolios, pricing and quotes)","place":null,"country":null,"budget":null,"post_date":"10 Dec 2026 00:33 UTC (05:33 PKT)","post_link":"https://www.facebook.com/anju.sanga/posts/pfbid03A4Gnj3JbopyUYRkPgmGTPPWVghinnVq6LDCANKT8xQcKmZsszhdPQFFRYZ2NmGkl","pitch":"Hi Anju! I saw your post — you need recommendations for a professional website developer for your business, with portfolios, pricing and quotes. I build fast, mobile-friendly business websites starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1081","channel":"facebook","name":"Sergio Zambrana Angulo","handle":null,"profile_url":null,"business_type":"Website development (no AI-generated work, serious inquiries only)","place":null,"country":null,"budget":"$2,000–$3,000","post_date":"10 Dec 2026 01:42 UTC (06:42 PKT)","post_link":"https://www.facebook.com/groups/2327375611076477/permalink/2580637675750268/","pitch":"Hi Sergio! I saw your post — you need a website developer, budget $2,000–$3,000, no AI-generated work, serious inquiries only. I build fast, mobile-friendly hand-coded websites starting at just Rs 10,000 / ~$35, well within your budget. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"},{"number":"#1082","channel":"facebook","name":"Muhammad Aslam Mitti","handle":null,"profile_url":null,"business_type":"Website build (urgent, no details)","place":null,"country":null,"budget":null,"post_date":"Thu 10 Dec 2026, 04:51 UTC (09:51 PKT)","post_link":"https://www.facebook.com/xtylish.alqlam/posts/pfbid02FJ2MSfXHbjsCusP3KrkmXyuuisiZNdrfhEEQAwy91c6VkxeUPbaVrh2MX","pitch":"Hi Muhammad! I saw your post — you urgently need a website built. I build fast, mobile-friendly business websites starting at just Rs 10,000 / ~$35, negotiable. Demo of my work: https://musa-webdev-website.vercel.app/ — Zaib, Web Developer","demo":"https://musa-webdev-website.vercel.app/"}
+];
+
+var FLAGS = {"Pakistan":"🇵🇰","USA":"🇺🇸","Canada":"🇨🇦","UK":"🇬🇧","Ireland":"🇮🇪","UAE":"🇦🇪","Saudi Arabia":"🇸🇦","Qatar":"🇶🇦","Australia":"🇦🇺","Singapore":"🇸🇬","Malaysia":"🇲🇾","India":"🇮🇳","Uganda":"🇺🇬","Indonesia":"🇮🇩","Nigeria":"🇳🇬","Other":"🌍"};
+var WA_PATH = "M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z";
+var CHANNELS = [
+  {key:"whatsapp", name:"WhatsApp", color:"#25d366", sub:"Direct chat — message pehle se type milega", badge:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+WA_PATH+'"/></svg>'},
+  {key:"instagram", name:"Instagram", color:"#c13584", sub:"DM khulega — pitch auto-copy hoga, paste kar dena", badge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg>'},
+  {key:"threads", name:"Threads", color:"#111111", sub:"Profile khulega — pitch auto-copy hoga, paste kar dena", badge:'<span class="at" aria-hidden="true">@</span>'},
+  {key:"facebook", name:"Facebook", color:"#1877f2", sub:"Post khulega — pitch auto-copy hoga, paste kar dena", badge:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.4 21v-6.9h2.3l.35-2.7H13.4V9.7c0-.78.22-1.31 1.34-1.31h1.44V5.96c-.25-.03-1.1-.11-2.1-.11-2.08 0-3.5 1.27-3.5 3.6v2H8.25v2.7h2.33V21h2.82z"/></svg>'},
+  {key:"twitter", name:"Twitter / X", color:"#000000", sub:"Profile khulega — pitch auto-copy hoga, paste kar dena", badge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'}
+];
+function channelMeta(key){
+  for (var i=0;i<CHANNELS.length;i++) if (CHANNELS[i].key===key) return CHANNELS[i];
+  return CHANNELS[0];
+}
+function normCountry(c){
+  if (!c) return "Other";
+  if (String(c).indexOf("Indonesia")===0) return "Indonesia";
+  return c;
+}
+function waPitch(wa){
+  var i = String(wa||"").indexOf("text=");
+  if (i<0) return "";
+  try{ return decodeURIComponent(String(wa).slice(i+5)); }catch(e){ return ""; }
+}
+function hideIdFor(n){
+  if (n.channel==="instagram") return "ig-"+n.handle;
+  if (n.channel==="threads") return "th-"+n.number;
+  if (n.channel==="facebook") return "fb-"+n.number;
+  if (n.channel==="twitter") return "tw-"+n.handle;
+  return "wa-"+n.number;
+}
+function mainUrlFor(n){
+  var h = n.handle ? String(n.handle).replace(/^@/,"") : "";
+  if (n.channel==="instagram") return "https://ig.me/m/"+h;
+  if (n.channel==="threads") return n.profile_url || ("https://www.threads.com/@"+h);
+  if (n.channel==="facebook"){
+    if (h) return "https://m.me/"+h;
+    return n.post_link || n.profile_url || "";
+  }
+  if (n.channel==="twitter") return "https://x.com/"+h;
+  return "";
+}
+
+/* Unified lead list — WhatsApp leads bilkul waise hi (wa.me links verbatim), upar NEW_LEADS add */
+var ALL = [];
+LEADS.forEach(function(l){
+  ALL.push({
+    channel:"whatsapp", num:"#"+l.id, hideId:"wa-#"+l.id,
+    name:l.name, handle:null, place:l.place, country:normCountry(l.country),
+    status:l.status, type:l.type, phone:l.phone, date:l.round,
+    budget:null, pitch:waPitch(l.wa), mainUrl:l.wa, postLink:null, profileUrl:null, demo:null
+  });
+});
+NEW_LEADS.forEach(function(n){
+  var u = {
+    channel:n.channel, num:n.number, name:n.name, handle:n.handle,
+    place:n.place, country:normCountry(n.country), status:null,
+    type:n.business_type, phone:null, date:n.post_date,
+    budget:n.budget, pitch:n.pitch, postLink:n.post_link, profileUrl:n.profile_url, demo:n.demo
+  };
+  u.hideId = hideIdFor(n);
+  u.mainUrl = mainUrlFor(n);
+  ALL.push(u);
+});
+var BY_HIDE = {};
+ALL.forEach(function(l){ BY_HIDE[l.hideId] = l; });
+
+var STORAGE_KEY = "whatsapp-leads-board-taken-v1";
+function normStoredId(e){
+  if (typeof e === "number") return "wa-#"+e;
+  var s = String(e);
+  if (/^\d+$/.test(s)) return "wa-#"+s;
+  if (/^#\d+$/.test(s)) return "wa-"+s;
+  return s;
+}
+function loadTaken(){
+  var hidden = {}, stack = [];
+  try{
+    var raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw){
+      var data = JSON.parse(raw);
+      var arrH = [], arrS = [];
+      if (data && Array.isArray(data.hidden)) arrH = data.hidden;
+      else if (data && data.hidden && typeof data.hidden === "object") arrH = Object.keys(data.hidden);
+      else if (Array.isArray(data)) arrH = data;
+      if (data && Array.isArray(data.stack)) arrS = data.stack;
+      /* purane (legacy) numeric IDs = WhatsApp hides — migrate karke stack order pehle, phir baaki hidden */
+      arrS.concat(arrH).forEach(function(e){
+        var id = normStoredId(e);
+        if (BY_HIDE[id] && !hidden[id]){ hidden[id] = true; stack.push(id); }
+      });
+    }
+  }catch(e){ hidden = {}; stack = []; }
+  return { hidden: hidden, stack: stack };
+}
+function saveTaken(){
+  try{
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ hidden: Object.keys(state.hidden), stack: state.hiddenStack.slice() }));
+  }catch(e){ /* storage unavailable in this browser/session — hide still works for this session */ }
+}
+var _taken = loadTaken();
+var state = { view: "HOME", channel: null, country: null, status: "ALL", q: "", hidden: _taken.hidden, hiddenStack: _taken.stack };
+
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; });
+}
+function leadsOfChannel(ch){
+  return ALL.filter(function(l){ return l.channel===ch; });
+}
+function remaining(list){
+  return list.filter(function(l){ return !state.hidden[l.hideId]; }).length;
+}
+function countriesOfChannel(ch){
+  var m = {};
+  ALL.forEach(function(l){ if (l.channel===ch) m[l.country] = (m[l.country]||0)+1; });
+  return Object.keys(m).sort(function(a,b){
+    if (a==="Other") return 1;
+    if (b==="Other") return -1;
+    if (m[b]!==m[a]) return m[b]-m[a];
+    return a<b ? -1 : 1;
+  });
+}
+function visibleLeads(){
+  var q = state.q.trim().toLowerCase();
+  return ALL.filter(function(l){
+    if (l.channel !== state.channel) return false;
+    if (state.hidden[l.hideId]) return false;
+    if (state.country && l.country !== state.country) return false;
+    if (state.channel==="whatsapp" && state.status!=="ALL" && l.status !== state.status) return false;
+    if (q){
+      var hay = (l.name+" "+(l.place||"")+" "+(l.type||"")+" "+l.country+" "+(l.phone||"")+" "+(l.handle||"")+" "+l.num+" "+(l.budget||"")).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+}
+
+function showToast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  if (showToast._t) clearTimeout(showToast._t);
+  showToast._t = setTimeout(function(){ el.classList.remove("show"); }, 3600);
+}
+function copyText(t){
+  function fallback(){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }catch(e){}
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).catch(fallback);
+  } else { fallback(); }
+}
+
+/* ---------- HOME: channel buttons ---------- */
+function channelRowHTML(meta){
+  var list = leadsOfChannel(meta.key);
+  var total = list.length, left = remaining(list);
+  var doneAll = total>0 && left===0;
+  var sub;
+  if (total===0) sub = "0 leads yet — nayi leads aate hi yahan dikhengi";
+  else if (doneAll) sub = "Sab leads le li gayi ✓";
+  else sub = left+" leads baaki hain — "+meta.sub;
+  return '<a class="country-row'+(doneAll?" done":"")+'" href="#ch='+meta.key+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(meta.name)+' — new tab mein kholo">'
+    + '<span class="ch-badge" style="background:'+meta.color+'" aria-hidden="true">'+meta.badge+'</span>'
+    + '<span class="cr-main"><span class="cr-name">'+esc(meta.name)+'</span>'
+    + '<span class="cr-sub">'+esc(sub)+'</span></span>'
+    + '<span class="cr-count">'+left+'<small> / '+total+'</small></span>'
+    + '<span class="cr-arrow" aria-hidden="true">↗</span>'
+    + '</a>';
+}
+function renderChannelList(){
+  document.getElementById("channelList").innerHTML = CHANNELS.map(channelRowHTML).join("");
+  /* Channel rows asal <a target="_blank"> links hain — tap = naya tab, is tab ka view switch nahi hota */
+}
+
+/* ---------- CHANNEL: country buttons ---------- */
+function countryRowHTML(country){
+  var list = ALL.filter(function(l){ return l.channel===state.channel && l.country===country; });
+  var total = list.length, left = remaining(list);
+  var doneAll = left===0;
+  return '<a class="country-row'+(doneAll?" done":"")+'" href="#ch='+state.channel+'&c='+encodeURIComponent(country)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(country)+' — new tab mein kholo">'
+    + '<span class="cr-flag" aria-hidden="true">'+(FLAGS[country]||"🏳️")+'</span>'
+    + '<span class="cr-main"><span class="cr-name">'+esc(country)+'</span>'
+    + '<span class="cr-sub">'+(doneAll ? "Sab leads le li gayi ✓" : left+" leads baaki hain — tap karo, new tab mein is country ke lead buttons khulenge")+'</span></span>'
+    + '<span class="cr-count">'+left+'<small> / '+total+'</small></span>'
+    + '<span class="cr-arrow" aria-hidden="true">↗</span>'
+    + '</a>';
+}
+function renderChannelView(){
+  var meta = channelMeta(state.channel);
+  var list = leadsOfChannel(state.channel);
+  var total = list.length, left = remaining(list);
+  document.getElementById("channelTitle").textContent = meta.name+" — Country chuno";
+  document.getElementById("channelSub").textContent = total===0
+    ? "Is channel par abhi koi lead nahi hai"
+    : total+" leads • "+left+" baaki — country tap karo, new tab mein leads khulengi";
+  document.getElementById("countryList").innerHTML = countriesOfChannel(state.channel).map(countryRowHTML).join("");
+  document.getElementById("channelEmpty").classList.toggle("show", total===0);
+}
+
+/* ---------- LEADS: cards ---------- */
+function btnLabel(l){
+  if (l.channel==="whatsapp") return "WhatsApp — Message Karo";
+  if (l.channel==="instagram") return "Instagram DM — Chat Kholo";
+  if (l.channel==="threads") return "Threads Profile — Kholo";
+  if (l.channel==="facebook") return l.mainUrl.indexOf("m.me")>-1 ? "Facebook — Message Karo" : "Facebook Post — Kholo";
+  if (l.channel==="twitter") return "X Profile — Kholo";
+  return "Chat Kholo";
+}
+function cardHTML(l){
+  var meta = channelMeta(l.channel);
+  var html = '<article class="card" id="card-'+esc(l.hideId)+'" data-hide="'+esc(l.hideId)+'">'
+    + '<div class="card-top"><span class="idchip">'+esc(l.num)+'</span>'
+    + '<span class="chan-badge chan-'+l.channel+'">'+esc(meta.name)+'</span>';
+  if (l.channel==="whatsapp" && l.status){
+    var badgeClass = l.status==="CREATE" ? "create" : (l.status==="IMPROVE" ? "improve" : "unknown");
+    var badgeLabel = l.status==="CREATE" ? "★ CREATE — No website" : (l.status==="IMPROVE" ? "IMPROVE — Site hai" : "UNKNOWN");
+    html += '<span class="badge '+badgeClass+'">'+badgeLabel+'</span>';
+  }
+  html += '<span class="country-tag">'+(FLAGS[l.country]||"")+' '+esc(l.country)+'</span></div>'
+    + '<h3>'+esc(l.name)+'</h3>';
+  if (l.handle) html += '<p class="handle-line">'+esc(l.handle)+'</p>';
+  if (l.place) html += '<div class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>'+esc(l.place)+'</span></div>';
+  if (l.type) html += '<p class="type">'+esc(l.type)+'</p>';
+  html += '<div class="meta">';
+  if (l.phone) html += '<span class="phone">'+esc(l.phone)+'</span>';
+  if (l.budget) html += '<span class="chip">Budget: <b>'+esc(l.budget)+'</b></span>';
+  if (l.date) html += '<span class="round">'+(l.channel==="whatsapp" ? esc(l.date) : "Post: "+esc(l.date))+'</span>';
+  html += '</div>';
+  if (l.pitch){
+    html += '<div class="pitch"><div class="pitch-head"><span class="pitch-label">'
+      + (l.channel==="whatsapp" ? "Pitch — WhatsApp mein ready milega" : "Pitch — copy karke chat mein paste karna hai")
+      + '</span><button type="button" class="copy-btn" data-copy="'+esc(l.hideId)+'">Copy pitch</button></div>'
+      + '<p>'+esc(l.pitch)+'</p></div>';
+  }
+  var links = "";
+  if (l.postLink && l.postLink !== l.mainUrl) links += '<a href="'+esc(l.postLink)+'" target="_blank" rel="noopener">Post dekho ↗</a>';
+  if (l.profileUrl && l.profileUrl !== l.mainUrl) links += '<a href="'+esc(l.profileUrl)+'" target="_blank" rel="noopener">Profile ↗</a>';
+  if (l.demo) links += '<a href="'+esc(l.demo)+'" target="_blank" rel="noopener">Demo ↗</a>';
+  if (links) html += '<div class="sub-links">'+links+'</div>';
+  html += '<a class="lead-btn b-'+l.channel+'" href="'+esc(l.mainUrl)+'" target="_blank" rel="noopener" data-main="'+esc(l.hideId)+'" aria-label="'+esc(meta.name+" — "+l.name)+'">'
+    + (l.channel==="whatsapp" ? '<svg viewBox="0 0 24 24"><path d="'+WA_PATH+'"/></svg>' : "")
+    + esc(btnLabel(l))+'</a>'
+    + '<p class="wa-note">'+(l.channel==="whatsapp"
+        ? "Tap = WhatsApp khulega + ye lead hide ho jayegi"
+        : "Tap = pitch copy hoga + chat khulega — chat me paste kar do; lead hide ho jayegi")
+    + '</p>'
+    + '</article>';
+  return html;
+}
+
+function renderStats(){
+  var total = ALL.length;
+  var done = Object.keys(state.hidden).length;
+  var left = total - done;
+  document.getElementById("statTotal").textContent = total;
+  document.getElementById("statLeft").textContent = left;
+  document.getElementById("statDone").textContent = done;
+  document.getElementById("statChannels").textContent = CHANNELS.length;
+  var pct = total ? Math.round((done/total)*100) : 0;
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("progressText").textContent = done + " of " + total + " done (" + pct + "%)";
+  var bar = document.getElementById("takenBar");
+  if (done > 0){
+    bar.classList.add("show");
+    document.getElementById("takenText").textContent = done + (done===1 ? " lead taken — " : " leads taken — ") + left + " baaki hain";
+  } else {
+    bar.classList.remove("show");
+  }
+}
+
+function render(){
+  renderStats();
+  renderChannelList();
+  var home = document.getElementById("viewHome");
+  var chView = document.getElementById("viewChannel");
+  var lv = document.getElementById("viewCountry");
+  home.hidden = state.view !== "HOME";
+  chView.hidden = state.view !== "CHANNEL";
+  lv.hidden = state.view !== "LEADS";
+  if (state.view === "CHANNEL"){ renderChannelView(); return; }
+  if (state.view !== "LEADS") return;
+  var meta = channelMeta(state.channel);
+  var list = visibleLeads();
+  var title = (FLAGS[state.country]||"")+" "+state.country+" — "+meta.name;
+  document.getElementById("sectionTitle").innerHTML = esc(title) + ' <span class="count">· '+list.length+' showing</span>';
+  document.getElementById("sectionSub").textContent = state.channel==="whatsapp"
+    ? "Sirf "+state.country+" ke WhatsApp buttons — tap karte hi WhatsApp khulega (message ready hai) aur lead hide ho jayegi"
+    : "Sirf "+state.country+" ke "+meta.name+" leads — main button tap karte hi pitch copy hoga aur chat/profile khulega; pitch chat mein paste kar do";
+  document.getElementById("statusFilter").style.display = state.channel==="whatsapp" ? "" : "none";
+  var grid = document.getElementById("grid");
+  grid.innerHTML = list.map(cardHTML).join("");
+  document.getElementById("emptyState").classList.toggle("show", list.length===0);
+  if (list.length===0){
+    var anyLeft = ALL.some(function(l){ return l.channel===state.channel && l.country===state.country && !state.hidden[l.hideId]; });
+    document.getElementById("emptyTitle").textContent = anyLeft ? "Is filter mein koi lead nahi mili" : "Is country mein koi lead baaki nahi 🎉";
+    document.getElementById("emptyText").textContent = anyLeft
+      ? "Search badal kar try karo — ya wapas ja kar doosri country kholo."
+      : "Is channel + country ki saari leads le li gayi hain. Wapas ja kar doosra channel ya country kholo — galti se hide hua ho to “Show all again” dabao.";
+  }
+  var mains = grid.querySelectorAll("[data-main]");
+  for (var i=0;i<mains.length;i++){
+    mains[i].addEventListener("click", function(){
+      var hid = this.getAttribute("data-main");
+      var lead = BY_HIDE[hid];
+      if (!lead) return;
+      if (lead.channel !== "whatsapp"){
+        /* In channels ke links se message prefill nahi hota — pitch clipboard par copy + note */
+        copyText(lead.pitch || "");
+        showToast("pitch copied — chat me paste kar do");
+      }
+      var card = document.getElementById("card-"+hid);
+      setTimeout(function(){
+        if (card) card.classList.add("hiding");
+        setTimeout(function(){
+          state.hidden[hid] = true;
+          state.hiddenStack.push(hid);
+          saveTaken();
+          render();
+        }, 320);
+      }, 60);
+    });
+  }
+  var copies = grid.querySelectorAll("[data-copy]");
+  for (var j=0;j<copies.length;j++){
+    copies[j].addEventListener("click", function(){
+      var lead = BY_HIDE[this.getAttribute("data-copy")];
+      if (!lead) return;
+      copyText(lead.pitch || "");
+      showToast("pitch copied — chat me paste kar do");
+    });
+  }
+}
+
+/* ---------- Hash routing: #ch=whatsapp&c=UK • #c=UK (purana) = WhatsApp UK ---------- */
+var hashGuard = false;
+function parseHash(){
+  var h = location.hash.replace(/^#/,"");
+  var p = {};
+  h.split("&").forEach(function(kv){
+    var i = kv.indexOf("=");
+    if (i>0){ try{ p[decodeURIComponent(kv.slice(0,i))] = decodeURIComponent(kv.slice(i+1)); }catch(e){} }
+  });
+  var ch = p.ch || null, c = p.c || null;
+  if (!ch && c) ch = "whatsapp";
+  return { ch: ch, c: c };
+}
+function updateHash(){
+  var want = "";
+  if (state.view==="CHANNEL") want = "ch="+state.channel;
+  else if (state.view==="LEADS") want = "ch="+state.channel+"&c="+encodeURIComponent(state.country);
+  var cur = location.hash.replace(/^#/,"");
+  if (cur === want) return;
+  hashGuard = true;
+  if (want){ location.hash = want; }
+  else if (window.history && history.replaceState){ history.replaceState(null, "", location.pathname + location.search); }
+  else { location.hash = ""; }
+  setTimeout(function(){ hashGuard = false; }, 60);
+}
+function applyHash(){
+  var r = parseHash();
+  var validCh = r.ch && CHANNELS.some(function(x){ return x.key===r.ch; });
+  if (validCh && r.c && countriesOfChannel(r.ch).indexOf(r.c)>-1){
+    state.channel = r.ch; state.country = r.c; state.view = "LEADS";
+  } else if (validCh){
+    state.channel = r.ch; state.country = null; state.view = "CHANNEL";
+  } else {
+    state.view = "HOME"; state.channel = null; state.country = null;
+  }
+  render();
+}
+function goHome(){
+  state.view = "HOME"; state.channel = null; state.country = null;
+  render(); updateHash();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function goChannel(){
+  if (!state.channel){ goHome(); return; }
+  state.view = "CHANNEL"; state.country = null;
+  state.q = "";
+  var si = document.getElementById("searchInput");
+  if (si) si.value = "";
+  render(); updateHash();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("searchInput").addEventListener("input", function(){ state.q = this.value; render(); });
+document.getElementById("statusFilter").addEventListener("change", function(){ state.status = this.value; render(); });
+document.getElementById("resetBtn").addEventListener("click", function(){
+  state.hidden = {}; state.hiddenStack = [];
+  try{ window.localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  saveTaken();
+  document.getElementById("searchInput").value = ""; state.q = "";
+  document.getElementById("statusFilter").value = "ALL"; state.status = "ALL";
+  render();
+});
+document.getElementById("undoBtn").addEventListener("click", function(){
+  var last = state.hiddenStack.pop();
+  if (last != null){ delete state.hidden[last]; saveTaken(); render(); }
+});
+document.getElementById("backBtn").addEventListener("click", goChannel);
+document.getElementById("backBtnCh").addEventListener("click", goHome);
+window.addEventListener("hashchange", function(){ if (!hashGuard) applyHash(); });
+
+applyHash();
+
+</script>
+</body>
+</html>
