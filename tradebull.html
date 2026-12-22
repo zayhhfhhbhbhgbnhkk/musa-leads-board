@@ -61,7 +61,7 @@ function render(){
    +'<div class="chs"><button class="ch'+(chFilter=='All'?' on':'')+'" onclick="setCh(\'All\')">Sab channels</button>'
    +chs.map(([k,n])=>'<button class="ch'+(chFilter==k?' on':'')+'" onclick="setCh(\''+k+'\')">'+esc(k)+' ('+n+')</button>').join('')+'</div>'
    +'<div id="count"></div><div id="cards">'
-   +list.map(l=>'<div class="card" data-id="'+l.id+'" data-ch="'+l.ch+'"><div class="badge">'+esc(l.type)+'</div><div class="name">'+esc(l.name)+'</div><div class="meta">'+esc(l.ch)+' · '+esc(l.country)+' · '+esc(l.city)+' · '+esc(l.area)+(l.phone?' · '+esc(l.phone):'')+'</div><div class="pitch">'+esc(l.pitch)+'</div><a class="go" href="'+esc(l.link)+'" target="_blank" rel="noopener" onclick="take(\''+l.id+'\')">'+esc(l.btn)+'</a></div>').join('')
+   +list.map(l=>'<div class="card" data-id="'+l.id+'" data-ch="'+l.ch+'"><div class="badge">'+esc(l.type)+'</div><div class="name">'+esc(l.name)+'</div><div class="meta">'+esc(l.ch)+' · '+esc(l.country)+' · '+esc(l.city)+' · '+esc(l.area)+(l.phone?' · '+esc(l.phone):'')+'</div><div class="src">Lead kahan se mili: '+esc(l.source)+(l.srclink?' — <a href="'+esc(l.srclink)+'" target="_blank" rel="noopener">source dekho</a>':'')+'</div><div class="pitch">'+esc(l.pitch)+'</div><a class="go" href="'+esc(l.link)+'" target="_blank" rel="noopener" onclick="take(\''+l.id+'\')">'+esc(l.btn)+'</a></div>').join('')
    +'</div>';
  }
  app.innerHTML=html;
