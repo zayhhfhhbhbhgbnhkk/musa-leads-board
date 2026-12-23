@@ -24,7 +24,7 @@ const KEY='musa-merged-taken-v2';
 function taken(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function params(){const p={};location.hash.replace(/^#/,'').split('&').forEach(kv=>{const[a,b]=kv.split('=');if(a)p[a]=decodeURIComponent(b||'')});return p}
-function href(p){return '#'+Object.entries(p).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')}
+function href(p){return '#'+Object.entries(p).filter(([k,v])=>v!==undefined&&v!==null&&v!=='').map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')}
 function group(list,key){const m={};list.forEach(l=>{m[l[key]]=(m[l[key]]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 let chFilter='All';
 function render(){
