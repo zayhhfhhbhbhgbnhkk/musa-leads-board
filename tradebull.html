@@ -26,7 +26,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function params(){const p={};location.hash.replace(/^#/,'').split('&').forEach(kv=>{const[a,b]=kv.split('=');if(a)p[a]=decodeURIComponent(b||'')});return p}
 function href(p){return '#'+Object.entries(p).filter(([k,v])=>v!==undefined&&v!==null&&v!=='').map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')}
 function chLabel(k){const m={whatsapp:'WhatsApp Leads',facebook:'Facebook Leads',instagram:'Instagram Leads',threads:'Threads Leads',x:'X Leads',twitter:'X Leads',youtube:'YouTube Leads'};return m[String(k).toLowerCase()]||(k+' Leads')}
-function group(list,key){const m={};list.forEach(l=>{m[l[key]]=(m[l[key]]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function group(list,key){const m={};list.forEach(l=>{m[l[key]]=(m[l[key]]||0)+1});const ord=['whatsapp','instagram','facebook','threads','youtube','x'];return Object.entries(m).sort((a,b)=>key=='ch'?(ord.indexOf(a[0])-ord.indexOf(b[0])):(b[1]-a[1]))}
 let chFilter='All';
 function render(){
  const p=params(),app=document.getElementById('app');
